@@ -1,0 +1,71 @@
+.plano {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(0.6rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--papel) 88%, transparent);
+  opacity: 0;
+  visibility: hidden; /* también lo oculta a lectores de pantalla */
+  transition: opacity 0.25s, visibility 0.25s;
+}
+
+.boceto .plano {
+  opacity: 1;
+  visibility: visible;
+}
+
+.plano li {
+  position: relative;
+  padding: 0.55rem 0.9rem;
+  border: 2px dashed var(--lapiz);
+  background: var(--papel);
+  line-height: 1.35;
+}
+
+.plano strong {
+  font-weight: 800;
+}
+
+/* Línea que une cada pieza con la anterior */
+.plano li + li::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 1.5rem;
+  height: calc(1.5rem - 2px);
+  border-left: 2px dashed var(--lapiz);
+}
+
+@media (max-width: 560px) {
+  .plano {
+    gap: 0.6rem;
+  }
+
+  .plano li {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  .plano li + li::before {
+    height: calc(0.6rem - 2px);
+  }
+}
+
+@media (max-width: 350px) {
+  .plano {
+    gap: 0.3rem;
+    padding: 0.4rem;
+  }
+
+  .plano li {
+    padding-block: 0.15rem;
+  }
+
+  .plano li + li::before {
+    height: calc(0.3rem - 2px);
+  }
+}

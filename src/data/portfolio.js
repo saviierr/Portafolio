@@ -22,6 +22,29 @@ export const skills = [
   { group: "Interfaces", items: ["Figma", "React", "UX/UI"] },
 ];
 
+export const prediventa = {
+  nombre: "PrediVenta",
+  estado: "Proyecto académico, terminado y en línea",
+  ficha: [
+    { titulo: "Problema", texto: "Una tienda que no sabe cuánto va a vender termina con producto de más o con perchas vacías." },
+    { titulo: "Solución", texto: "Una aplicación que estima la venta de cada familia de productos a partir de más de 3 millones de registros históricos." },
+    { titulo: "Mi parte", texto: "Desarrollé todo el sistema: datos, modelo, API, interfaz y despliegue. Lo expuse junto con Anderson Calva." },
+    { titulo: "Resultado", texto: "El modelo obtuvo un R² de 0,957 y un error medio de 88 unidades. Las 57 pruebas del servidor pasaron." },
+  ],
+  plano: [
+    { pieza: "React", funcion: "pide tienda, familia, fecha y promoción." },
+    { pieza: "FastAPI", funcion: "agrega feriados y precio del petróleo." },
+    { pieza: "LightGBM", funcion: "calcula la venta estimada." },
+    { pieza: "Docker en Render", funcion: "lo mantiene en línea." },
+  ],
+  enlaces: [
+    { texto: "Abrir PrediVenta", url: "https://proyecto-de-prediccion-de-ventas-07ek.onrender.com" },
+    { texto: "Ver código", url: "https://github.com/saviierr/Proyecto-de-prediccion-de-ventas-minoristas" },
+  ],
+  aviso: "La primera carga puede tardar cerca de un minuto. Si aparece un error, recarga la página.",
+};
+
+// Tarjetas anteriores: se quitan al terminar la Etapa 3.
 export const projects = [
   {
     title: "API de estudiantes",

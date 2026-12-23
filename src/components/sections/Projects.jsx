@@ -3,7 +3,6 @@ import { projects } from '../../data/portfolio';
 export default function Projects() {
   return (
     <section
-      id="proyectos"
       className="py-28"
       style={{ backgroundColor: 'var(--c-bg-alt)', transition: 'background-color 0.4s ease' }}
     >

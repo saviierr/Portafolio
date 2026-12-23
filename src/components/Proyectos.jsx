@@ -1,0 +1,14 @@
+import { prediventa } from '../data/portfolio';
+import Proyecto from './Proyecto';
+import VistaPrediventa from './vistas/VistaPrediventa';
+
+export default function Proyectos() {
+  return (
+    <section id="proyectos" className="ancho">
+      <h2 className="oculto">Proyectos</h2>
+      <Proyecto proyecto={prediventa}>
+        <VistaPrediventa plano={prediventa.plano} />
+      </Proyecto>
+    </section>
+  );
+}

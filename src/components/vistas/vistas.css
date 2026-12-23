@@ -1,0 +1,11 @@
+.marco {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--tinta);
+}
+
+.marco > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
