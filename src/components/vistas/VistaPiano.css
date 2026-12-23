@@ -1,0 +1,109 @@
+.piano-ayuda {
+  max-width: 60ch;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.piano {
+  --ancho-blanca: 12.5%; /* ocho teclas blancas */
+  position: relative;
+  height: clamp(11rem, 24vw, 17rem);
+  border: 2px solid var(--tinta);
+  background: var(--papel);
+}
+
+.tecla {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--lugar) * var(--ancho-blanca));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: var(--ancho-blanca);
+  padding: 0 0 0.75rem;
+  border: 0;
+  border-right: 2px solid var(--tinta);
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: clamp(0.9rem, 2vw, 1.125rem);
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  touch-action: pan-y; /* deja bajar por la página arrastrando sobre el piano */
+}
+
+.tecla:last-child {
+  border-right: 0;
+}
+
+.tecla:hover {
+  background: var(--papel2);
+}
+
+.tecla-letra {
+  color: var(--tinta2);
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.tecla-negra {
+  z-index: 1;
+  bottom: 40%;
+  width: 8.5%;
+  border: 2px solid var(--papel);
+  border-top: 0;
+  background: var(--tinta);
+  transform: translateX(-50%);
+}
+
+.tecla-negra:hover {
+  background: var(--enlace);
+}
+
+.tecla-negra .tecla-letra {
+  color: var(--papel);
+}
+
+.tecla:focus-visible {
+  outline-offset: -5px;
+}
+
+.tecla-negra:focus-visible {
+  outline-color: var(--lapiz);
+}
+
+/* La misma trama de tinta del nombre; en las negras, al revés */
+.tecla-marcada,
+.tecla-marcada:hover {
+  --linea: var(--tinta);
+  background:
+    repeating-linear-gradient(-45deg, var(--linea) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(45deg, var(--linea) 0 1.5px, transparent 1.5px 7px),
+    var(--papel);
+}
+
+.tecla-negra.tecla-marcada {
+  --linea: var(--papel);
+  background-color: var(--tinta);
+}
+
+.tecla-marcada:not(.tecla-negra) span {
+  padding-inline: 0.3rem;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.tecla-negra.tecla-marcada .tecla-letra {
+  padding-inline: 0.3rem;
+  background: var(--tinta);
+}
+
+/* Sin teclado físico, las letras sobran */
+@media (hover: none) {
+  .tecla-letra,
+  .piano-letras {
+    display: none;
+  }
+}

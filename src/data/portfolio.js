@@ -44,6 +44,27 @@ export const prediventa = {
   aviso: "La primera carga puede tardar cerca de un minuto. Si aparece un error, recarga la página.",
 };
 
+export const piano = {
+  nombre: "Piano virtual con IA",
+  estado: "Proyecto académico, adaptado de código abierto",
+  ficha: [
+    { titulo: "Problema", texto: "Para practicar piano hace falta tener uno cerca." },
+    { titulo: "Solución", texto: "Un piano de 37 teclas que se toca en el aire. Dos cámaras calculan a qué distancia está cada dedo y suena la tecla que cruzas." },
+    { titulo: "Mi parte", texto: "Partí de virtualpiano, un proyecto abierto de mherreradsci. Lo adapté de Linux a Windows, configuré el sonido, agregué una prueba de cámaras y escribí la guía de instalación." },
+    { titulo: "Resultado", texto: "Toca tres octavas con sonido de piano y muestra en pantalla la posición del dedo en tres dimensiones." },
+  ],
+  plano: [
+    { pieza: "Dos cámaras", funcion: "graban tus manos a la vez." },
+    { pieza: "MediaPipe", funcion: "ubica las yemas en cada imagen." },
+    { pieza: "Visión estéreo", funcion: "compara ambas y calcula la distancia." },
+    { pieza: "Teclado virtual", funcion: "decide qué tecla cruzó el dedo." },
+    { pieza: "FluidSynth", funcion: "hace sonar la nota." },
+  ],
+  enlaces: [
+    { texto: "Ver proyecto original", url: "https://github.com/mherreradsci/virtualpiano" },
+  ],
+};
+
 // Tarjetas anteriores: se quitan al terminar la Etapa 3.
 export const projects = [
   {

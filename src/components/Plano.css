@@ -17,7 +17,8 @@
   visibility: visible;
 }
 
-.plano li {
+.plano li,
+.plano-fila li {
   position: relative;
   padding: 0.55rem 0.9rem;
   border: 2px dashed var(--lapiz);
@@ -25,8 +26,25 @@
   line-height: 1.35;
 }
 
-.plano strong {
+.plano strong,
+.plano-fila strong {
   font-weight: 800;
+}
+
+/* Versión en fila, debajo de la visualización */
+.plano-fila {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.boceto .plano-fila {
+  display: grid;
+}
+
+.plano-fila strong {
+  display: block;
 }
 
 /* Línea que une cada pieza con la anterior */

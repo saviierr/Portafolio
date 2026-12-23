@@ -1,12 +1,15 @@
 import './Proyecto.css';
 
-/** Ficha común: a un lado la visualización (children), al otro los datos. */
-export default function Proyecto({ proyecto, children }) {
+/**
+ * Ficha común de un proyecto. La visualización (children) va a un lado;
+ * con `amplio` ocupa todo el ancho, debajo de los datos.
+ */
+export default function Proyecto({ proyecto, amplio = false, children }) {
   const { nombre, estado, ficha, enlaces, aviso } = proyecto;
 
   return (
-    <article className="proyecto">
-      <div className="proyecto-vista">{children}</div>
+    <article className={amplio ? 'proyecto proyecto-amplio' : 'proyecto'}>
+      {!amplio && <div>{children}</div>}
       <div>
         <h3 className="proyecto-nombre">{nombre}</h3>
         <p className="proyecto-estado">{estado}</p>
@@ -25,6 +28,7 @@ export default function Proyecto({ proyecto, children }) {
         </div>
         {aviso && <p className="proyecto-aviso">{aviso}</p>}
       </div>
+      {amplio && <div>{children}</div>}
     </article>
   );
 }

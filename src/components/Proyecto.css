@@ -47,6 +47,21 @@
   gap: 0.75rem;
 }
 
+/* Visualización a todo el ancho: la ficha se reparte en dos columnas */
+.proyecto-amplio {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.proyecto-amplio .proyecto-ficha {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.1rem 3rem;
+  max-width: none;
+}
+
+.proyecto-amplio .proyecto-ficha dd {
+  max-width: 52ch;
+}
+
 @media (max-width: 760px) {
   .proyecto {
     grid-template-columns: minmax(0, 1fr);
