@@ -23,7 +23,7 @@ export const prediventa = {
   ficha: [
     { titulo: "Problema", texto: "Una tienda que no sabe cuánto va a vender termina con producto de más o con perchas vacías." },
     { titulo: "Solución", texto: "Una aplicación que estima cuánto venderá cada familia de productos en cada tienda y explica qué factores influyen." },
-    { titulo: "Mi parte", texto: "Desarrollé todo el sistema: datos, modelo, API, interfaz y despliegue. Anderson Calva ayudó en la exposición." },
+    { titulo: "Mi parte", texto: "Desarrollé todo el sistema con ayuda de IA: datos, modelo, API, interfaz y despliegue. Anderson Calva ayudó en la exposición." },
     { titulo: "Decisión", texto: "Random Forest fue más preciso (error medio de 74 unidades), pero elegí LightGBM: entrenó casi nueve veces más rápido y el archivo pesa 1,2 MB, apto para un servidor gratuito." },
     { titulo: "Resultado", texto: "En un mes de ventas que el modelo no había visto, el error medio fue de 88 unidades. Usar el promedio histórico daba 160, así que el error bajó un 45 %." },
   ],
