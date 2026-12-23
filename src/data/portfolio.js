@@ -65,34 +65,19 @@ export const piano = {
   ],
 };
 
-// Tarjetas anteriores: se quitan al terminar la Etapa 3.
-export const projects = [
-  {
-    title: "API de estudiantes",
-    tag: "Backend",
-    desc: "API para crear, listar, consultar, actualizar y eliminar estudiantes, levantada con Docker Compose.",
-    tech: ["Python", "FastAPI", "PostgreSQL", "Docker"],
-    link: "",
-  },
-  {
-    title: "Sitio estático en Azure",
-    tag: "Nube",
-    desc: "Práctica de publicación en Azure Storage con despliegue automático desde GitLab y permisos por rol.",
-    tech: ["Azure Storage", "GitLab CI/CD"],
-    link: "",
-  },
-  {
-    title: "API de identidad en AWS",
-    tag: "Nube",
-    desc: "API que comprueba la conexión con AWS y muestra con qué identidad se está accediendo.",
-    tech: ["Node.js", "Express", "AWS SDK", "STS"],
-    link: "",
-  },
-  {
-    title: "Jipiro Seguro",
-    tag: "UX/UI",
-    desc: "Red comunitaria de seguridad y reportes para un barrio de Loja. Proyecto en equipo: mi parte son las interfaces móviles.",
-    tech: ["Figma", "UI Kit", "Wireframes"],
-    link: "",
-  },
-];
+export const portafolio = {
+  nombre: "Este portafolio",
+  estado: "Proyecto personal, en desarrollo",
+  ficha: [
+    { titulo: "Problema", texto: "La versión anterior mostraba un ojo gigante y no decía qué sé programar." },
+    { titulo: "Solución", texto: "Tres proyectos con algo que ver o probar, y un botón que enseña cómo está hecho cada uno." },
+    { titulo: "Mi parte", texto: "Definí el contenido, elegí la dirección y revisé cada etapa. El código se hizo con ayuda de IA." },
+  ],
+  plano: [
+    { pieza: "React", funcion: "arma la página por componentes." },
+    { pieza: "CSS con variables", funcion: "cambia entre día, noche y boceto." },
+    { pieza: "Canvas", funcion: "dibuja la tinta del nombre." },
+    { pieza: "Web Audio", funcion: "genera las notas del piano." },
+  ],
+  enlaces: [],
+};

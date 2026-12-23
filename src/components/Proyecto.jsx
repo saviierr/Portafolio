@@ -21,11 +21,13 @@ export default function Proyecto({ proyecto, amplio = false, children }) {
             </div>
           ))}
         </dl>
-        <div className="proyecto-enlaces">
-          {enlaces.map(({ texto, url }, i) => (
-            <a key={url} className={i === 0 ? 'btn btn-lleno' : 'btn'} href={url}>{texto}</a>
-          ))}
-        </div>
+        {enlaces.length > 0 && (
+          <div className="proyecto-enlaces">
+            {enlaces.map(({ texto, url }, i) => (
+              <a key={url} className={i === 0 ? 'btn btn-lleno' : 'btn'} href={url}>{texto}</a>
+            ))}
+          </div>
+        )}
         {aviso && <p className="proyecto-aviso">{aviso}</p>}
       </div>
       {amplio && <div>{children}</div>}

@@ -4,12 +4,119 @@
   line-height: 1.6;
 }
 
+.camaras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.camaras figure {
+  margin: 0;
+}
+
+.camaras figcaption {
+  margin-top: 0.4rem;
+  color: var(--tinta2);
+}
+
+.camara {
+  overflow: hidden;
+  border: 2px solid var(--tinta);
+  background: var(--papel2);
+}
+
+.escena {
+  position: relative;
+  aspect-ratio: 640 / 480;
+}
+
+.mano {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mano-escala {
+  transition: transform 0.1s ease-out;
+}
+
+.mano-borde,
+.mano-piel,
+.mano-huesos {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mano-borde {
+  fill: var(--tinta);
+  stroke: var(--tinta);
+  stroke-width: 31;
+}
+
+.mano-piel {
+  fill: var(--papel);
+  stroke: var(--papel);
+  stroke-width: 26;
+}
+
+.mano-huesos {
+  stroke: var(--enlace);
+  stroke-width: 2.5;
+}
+
+.mano-punto {
+  fill: var(--enlace);
+}
+
+.distancia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-top: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.distancia-regla {
+  position: relative;
+  flex: 1 1 12rem;
+  height: 1.5rem;
+  background: linear-gradient(var(--tinta), var(--tinta)) center / 100% 2px no-repeat;
+}
+
+.distancia-limite,
+.distancia-dedo {
+  position: absolute;
+  left: calc(var(--en) * 100%);
+  transform: translateX(-50%);
+}
+
+.distancia-limite {
+  inset-block: 0;
+  width: 4px;
+  background: var(--tinta);
+}
+
+.distancia-dedo {
+  top: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--enlace);
+  transition: left 0.1s ease-out;
+}
+
 .piano {
   --ancho-blanca: 12.5%; /* ocho teclas blancas */
-  position: relative;
-  height: clamp(11rem, 24vw, 17rem);
+  position: absolute;
+  top: 25%;
+  left: 26.5625%; /* 170 de 640 */
+  width: 68.75%; /* 8 teclas de 55 */
+  height: 33%;
   border: 2px solid var(--tinta);
-  background: var(--papel);
 }
 
 .tecla {
@@ -21,12 +128,12 @@
   align-items: center;
   justify-content: flex-end;
   width: var(--ancho-blanca);
-  padding: 0 0 0.75rem;
+  padding: 0 0 0.4rem;
   border: 0;
   border-right: 2px solid var(--tinta);
-  background: var(--papel);
+  background: color-mix(in srgb, var(--papel) 65%, transparent); /* flota sobre la imagen */
   color: var(--tinta);
-  font-size: clamp(0.9rem, 2vw, 1.125rem);
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
   font-weight: 700;
   line-height: 1.4;
   cursor: pointer;
@@ -105,5 +212,37 @@
   .tecla-letra,
   .piano-letras {
     display: none;
+  }
+}
+
+/* En tablet, más sitio para la cámara que tiene el teclado */
+@media (max-width: 900px) {
+  .camaras {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  }
+}
+
+/* En celular se acerca la imagen para que el teclado ocupe todo el ancho */
+@media (max-width: 640px) {
+  .camaras {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .camara {
+    aspect-ratio: 5 / 4;
+  }
+
+  .escena {
+    width: 144%;
+    margin-left: -38%;
+  }
+
+  figure + figure .camara {
+    aspect-ratio: auto;
+  }
+
+  figure + figure .escena {
+    width: 100%;
+    margin-left: 0;
   }
 }
