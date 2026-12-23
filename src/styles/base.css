@@ -1,4 +1,11 @@
-@import '@fontsource-variable/recursive/casl.css';
+/* Recursive recortada a los caracteres del español: 'CASL' cambia de recta a
+   casi manuscrita. Un carácter que no esté aquí sale con la letra del sistema */
+@font-face {
+  font-family: 'Recursive Variable';
+  src: url('../assets/letra/recursive-es.woff2') format('woff2');
+  font-weight: 300 1000;
+  font-display: swap;
+}
 
 /* Punto de partida igual en todos los navegadores */
 *,

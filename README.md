@@ -37,7 +37,7 @@ Abre `http://localhost:5173`.
 
 ## Hecho con
 
-React, Vite y CSS propio con variables. El nombre de la portada se dibuja con Canvas y las notas del piano se generan con Web Audio. La letra es [Recursive](https://www.recursive.design).
+React, Vite y CSS propio con variables. El nombre de la portada se dibuja con Canvas y las notas del piano se generan con Web Audio. La letra es [Recursive](https://www.recursive.design), con licencia OFL y recortada a los caracteres del español.
 
 ## Autoría
 

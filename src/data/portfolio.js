@@ -64,6 +64,7 @@ export const portafolio = {
     { titulo: "Problema", texto: "La versión anterior mostraba un ojo gigante y no decía qué sé programar." },
     { titulo: "Solución", texto: "Tres proyectos con algo que ver o probar, y un botón que enseña cómo está hecho cada uno." },
     { titulo: "Mi parte", texto: "Definí el contenido, elegí la dirección y revisé cada etapa. El código se hizo con ayuda de IA." },
+    { titulo: "Resultado", texto: "El contraste mínimo del texto subió de 2,97 a 7,17 y la imagen más pesada bajó de 672 a 123 KB. Toda la página se puede usar solo con el teclado." },
   ],
   plano: [
     { pieza: "React", funcion: "arma la página por componentes." },

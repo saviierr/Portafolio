@@ -50,6 +50,13 @@
   pointer-events: none;
 }
 
+/* En boceto el plano tapa la imagen: no hay nada que deslizar */
+.boceto .comparador input,
+.boceto .comparador-linea,
+.boceto .comparador-pie {
+  visibility: hidden;
+}
+
 .comparador-linea::after {
   content: '';
   position: absolute;
