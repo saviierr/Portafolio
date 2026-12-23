@@ -5,7 +5,7 @@ import './Proyecto.css';
  * con `amplio` ocupa todo el ancho, debajo de los datos.
  */
 export default function Proyecto({ proyecto, amplio = false, children }) {
-  const { nombre, estado, ficha, enlaces, aviso } = proyecto;
+  const { nombre, estado, ficha, stack, enlaces, aviso } = proyecto;
 
   return (
     <article className={amplio ? 'proyecto proyecto-amplio' : 'proyecto'}>
@@ -29,6 +29,17 @@ export default function Proyecto({ proyecto, amplio = false, children }) {
           </div>
         )}
         {aviso && <p className="proyecto-aviso">{aviso}</p>}
+      </div>
+      <div className="proyecto-stack">
+        <h4>Tecnologías y para qué las usé</h4>
+        <dl>
+          {stack.map(({ nombre: tecnologia, uso }) => (
+            <div key={tecnologia}>
+              <dt>{tecnologia}</dt>
+              <dd>{uso}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
       {amplio && <div>{children}</div>}
     </article>

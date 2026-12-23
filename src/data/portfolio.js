@@ -21,9 +21,10 @@ export const prediventa = {
   estado: "Proyecto académico, terminado y en línea",
   ficha: [
     { titulo: "Problema", texto: "Una tienda que no sabe cuánto va a vender termina con producto de más o con perchas vacías." },
-    { titulo: "Solución", texto: "Una aplicación que estima la venta de cada familia de productos a partir de más de 3 millones de registros históricos." },
-    { titulo: "Mi parte", texto: "Desarrollé todo el sistema: datos, modelo, API, interfaz y despliegue. Lo expuse junto con Anderson Calva." },
-    { titulo: "Resultado", texto: "El modelo obtuvo un R² de 0,957 y un error medio de 88 unidades. Las 57 pruebas del servidor pasaron." },
+    { titulo: "Solución", texto: "Una aplicación que estima cuánto venderá cada familia de productos en cada tienda y explica qué factores influyen." },
+    { titulo: "Mi parte", texto: "Desarrollé todo el sistema: datos, modelo, API, interfaz y despliegue. Anderson Calva ayudó en la exposición." },
+    { titulo: "Decisión", texto: "Random Forest fue más preciso (error medio de 74 unidades), pero elegí LightGBM: entrenó casi nueve veces más rápido y el archivo pesa 1,2 MB, apto para un servidor gratuito." },
+    { titulo: "Resultado", texto: "En un mes de ventas que el modelo no había visto, el error medio fue de 88 unidades. Usar el promedio histórico daba 160, así que el error bajó un 45 %." },
   ],
   plano: [
     { pieza: "React", funcion: "pide tienda, familia, fecha y promoción." },
@@ -31,9 +32,18 @@ export const prediventa = {
     { pieza: "LightGBM", funcion: "calcula la venta estimada." },
     { pieza: "Docker en Render", funcion: "lo mantiene en línea." },
   ],
+  stack: [
+    { nombre: "PySpark", uso: "limpia y organiza más de 3 millones de registros." },
+    { nombre: "LightGBM", uso: "estima la venta. Se entrenó con 1,1 millones de registros." },
+    { nombre: "FastAPI", uso: "valida los datos, agrega feriados y precio del petróleo, y responde." },
+    { nombre: "React", uso: "muestra el formulario, los gráficos y la explicación." },
+    { nombre: "pytest", uso: "57 pruebas que cubren el 98 % del código del servidor." },
+    { nombre: "Docker", uso: "empaqueta la API y la interfaz para publicarlas en Render." },
+  ],
   enlaces: [
     { texto: "Abrir PrediVenta", url: "https://proyecto-de-prediccion-de-ventas-07ek.onrender.com" },
     { texto: "Ver código", url: "https://github.com/saviierr/Proyecto-de-prediccion-de-ventas-minoristas" },
+    { texto: "Ver la API", url: "https://proyecto-de-prediccion-de-ventas.onrender.com/docs" },
   ],
   aviso: "La primera carga puede tardar cerca de un minuto. Si aparece un error, recarga la página.",
 };
@@ -45,6 +55,7 @@ export const piano = {
     { titulo: "Problema", texto: "Para practicar piano hace falta tener uno cerca." },
     { titulo: "Solución", texto: "Un piano de 37 teclas que se toca en el aire. Dos cámaras calculan a qué distancia está cada dedo y suena la tecla que cruzas." },
     { titulo: "Mi parte", texto: "Partí de virtualpiano, un proyecto abierto de mherreradsci que ya detectaba las manos. Lo adapté de Linux a Windows y, con ayuda de IA, le agregué un tutor que te guía nota por nota, volumen según la rapidez del dedo, calibración y un modo de una sola cámara." },
+    { titulo: "Decisión", texto: "Con una cámara no hay visión estéreo, así que la distancia se estima por el tamaño de la palma. Fue la medida más estable de las que se compararon con fotos." },
     { titulo: "Resultado", texto: "El tutor marca aciertos y errores, y al final da tu porcentaje. Con una cámara acertó las 64 notas de una prueba con fotos de manos y el empuje simulado. Lo que agregué al modo de dos cámaras solo está probado en simulación." },
   ],
   plano: [
@@ -54,6 +65,14 @@ export const piano = {
     { pieza: "Teclado virtual", funcion: "decide qué tecla cruzó el dedo." },
     { pieza: "Tutor", funcion: "compara la nota con la canción." },
     { pieza: "FluidSynth", funcion: "hace sonar la nota." },
+  ],
+  stack: [
+    { nombre: "Python", uso: "une la detección, el teclado, el tutor y el sonido." },
+    { nombre: "OpenCV", uso: "lee las cámaras y dibuja la pantalla." },
+    { nombre: "MediaPipe", uso: "ubica 21 puntos de cada mano." },
+    { nombre: "mido", uso: "lee canciones propias en formato MIDI." },
+    { nombre: "FluidSynth", uso: "hace sonar cada nota con el volumen del golpe." },
+    { nombre: "unittest", uso: "37 pruebas que corren sin cámaras ni parlantes." },
   ],
   enlaces: [
     { texto: "Ver proyecto original", url: "https://github.com/mherreradsci/virtualpiano" },
@@ -67,6 +86,7 @@ export const portafolio = {
     { titulo: "Problema", texto: "La versión anterior mostraba un ojo gigante y no decía qué sé programar." },
     { titulo: "Solución", texto: "Tres proyectos con algo que ver o probar, y un botón que enseña cómo está hecho cada uno." },
     { titulo: "Mi parte", texto: "Definí el contenido, elegí la dirección y revisé cada etapa. El código se hizo con ayuda de IA." },
+    { titulo: "Decisión", texto: "Quitar Tailwind y las librerías de animación. La página se ve igual y solo depende de React." },
     { titulo: "Resultado", texto: "El contraste mínimo del texto subió de 2,97 a 7,17 y la imagen más pesada bajó de 672 a 123 KB. Toda la página se puede usar solo con el teclado." },
   ],
   plano: [
@@ -74,6 +94,12 @@ export const portafolio = {
     { pieza: "CSS con variables", funcion: "cambia entre día, noche y boceto." },
     { pieza: "Canvas", funcion: "dibuja la tinta del nombre." },
     { pieza: "Web Audio", funcion: "genera las notas del piano." },
+  ],
+  stack: [
+    { nombre: "React", uso: "arma la página por componentes, con los textos en un solo archivo." },
+    { nombre: "CSS con variables", uso: "cambia entre día, noche y boceto." },
+    { nombre: "Canvas", uso: "dibuja la tinta del nombre según la luz." },
+    { nombre: "Web Audio", uso: "genera las notas del piano sin archivos de sonido." },
   ],
   enlaces: [],
 };
