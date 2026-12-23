@@ -31,7 +31,7 @@ Abre `http://localhost:5173`.
 | Carpeta o archivo | Contenido |
 |---|---|
 | `src/data/portfolio.js` | Todos los textos y enlaces. Para cambiar el contenido, basta con editar este archivo |
-| `src/components/` | Cabecera, portada, proyectos, sobre mí y contacto |
+| `src/components/` | Cabecera, portada, proyectos, habilidades, sobre mí y contacto |
 | `src/components/vistas/` | La visualización de cada proyecto |
 | `src/styles/base.css` | Colores, letra y botones |
 

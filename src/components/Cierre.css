@@ -1,4 +1,4 @@
-/* Sobre mí y Contacto: título a un lado, contenido al otro */
+/* Habilidades, Sobre mí y Contacto: título a un lado, contenido al otro */
 .cierre {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);

@@ -1,0 +1,33 @@
+.habilidades {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.habilidades h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.habilidades dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--tinta2);
+  line-height: 1.5;
+}
+
+.habilidades dt {
+  font-weight: 700;
+}
+
+.habilidades dd {
+  color: var(--tinta2);
+}
+
+@media (max-width: 560px) {
+  .habilidades dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

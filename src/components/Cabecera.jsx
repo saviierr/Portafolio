@@ -11,6 +11,7 @@ export default function Cabecera() {
       <div className="cabecera-fila ancho">
         <nav className="cabecera-enlaces" aria-label="Principal">
           <a href="#proyectos">Proyectos</a>
+          <a className="cabecera-extra" href="#habilidades">Habilidades</a>
           <a className="cabecera-extra" href="#sobre-mi">Sobre mí</a>
           <a href="#contacto">Contacto</a>
         </nav>

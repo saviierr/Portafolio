@@ -103,3 +103,39 @@ export const portafolio = {
   ],
   enlaces: [],
 };
+
+// Solo tecnologías con evidencia. Al agregar una, di dónde se usó.
+export const habilidades = [
+  {
+    grupo: "Usadas en proyectos",
+    lista: [
+      { nombre: "Python, FastAPI y pytest", uso: "La API y las pruebas de PrediVenta." },
+      { nombre: "React", uso: "La interfaz de PrediVenta y este portafolio." },
+      { nombre: "PySpark, scikit-learn y LightGBM", uso: "Los datos y el modelo de PrediVenta." },
+      { nombre: "OpenCV y MediaPipe", uso: "La detección de manos del piano virtual." },
+      { nombre: "TypeScript, NestJS, Prisma y PostgreSQL", uso: "Un sistema de trazabilidad de cacao, todavía sin publicar." },
+      { nombre: "Docker", uso: "PrediVenta, publicada en Render." },
+    ],
+  },
+  {
+    grupo: "Practicadas en clase",
+    lista: [
+      { nombre: "AWS: EC2, S3 y Bedrock", uso: "Publiqué una API en un servidor. Con otra guardé archivos y generé texto." },
+      { nombre: "Azure: Blob Storage y OpenAI", uso: "Adapté la API de archivos y texto, con enlaces que vencen." },
+      { nombre: "Node.js y Express", uso: "La API que conecté con AWS y Azure." },
+      { nombre: "SQLAlchemy", uso: "Una API de estudiantes con base de datos PostgreSQL." },
+    ],
+  },
+  {
+    grupo: "Aprendiendo ahora",
+    lista: [
+      { nombre: "AWS sin servidores y GitLab CI", uso: "NEURA MIX, proyecto de un equipo de tres. Está en diseño." },
+    ],
+  },
+  {
+    grupo: "Me interesa",
+    lista: [
+      { nombre: "Ciberseguridad", uso: "Hice un módulo que busca señales de rostros manipulados. No he medido su precisión." },
+    ],
+  },
+];

@@ -46,7 +46,7 @@
   pointer-events: none;
 }
 
-/* En celular todo cabe en una fila; «Sobre mí» se alcanza bajando */
+/* En celular todo cabe en una fila; «Habilidades» y «Sobre mí» se alcanzan bajando */
 @media (max-width: 560px) {
   .cabecera-extra {
     display: none !important;
