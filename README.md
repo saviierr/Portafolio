@@ -1,16 +1,46 @@
-# React + Vite
+# Portafolio de Savier Soto
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Una página con tres proyectos que se pueden ver, probar y entender por dentro. El botón **Boceto** muestra cómo está hecho cada uno.
 
-Currently, two official plugins are available:
+## Proyectos que muestra
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **PrediVenta:** estima las ventas de una tienda.
+- **Piano virtual con IA:** se toca en el aire, frente a dos cámaras. En la página hay una simulación de una octava.
+- **Este portafolio:** compara la versión anterior con la actual.
 
-## React Compiler
+## Cómo ejecutarlo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Necesitas [Node.js](https://nodejs.org) 22.12 o posterior.
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Abre `http://localhost:5173`.
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Abre la página mientras la editas |
+| `npm run lint` | Busca errores en el código |
+| `npm run build` | Genera la versión final en `dist/` |
+| `npm run preview` | Muestra la versión final |
+
+## Cómo está organizado
+
+| Carpeta o archivo | Contenido |
+|---|---|
+| `src/data/portfolio.js` | Todos los textos y enlaces. Para cambiar el contenido, basta con editar este archivo |
+| `src/components/` | Cabecera, portada, proyectos, sobre mí y contacto |
+| `src/components/vistas/` | La visualización de cada proyecto |
+| `src/styles/base.css` | Colores, letra y botones |
+
+## Hecho con
+
+React, Vite y CSS propio con variables. El nombre de la portada se dibuja con Canvas y las notas del piano se generan con Web Audio. La letra es [Recursive](https://www.recursive.design).
+
+## Autoría
+
+Savier Soto definió el contenido, eligió la dirección de diseño y revisó cada etapa. El código se hizo con ayuda de IA.
+
+El piano parte de [virtualpiano](https://github.com/mherreradsci/virtualpiano), de mherreradsci.
