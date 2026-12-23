@@ -1,12 +1,12 @@
-# Portafolio de Savier Torres Soto
+# Mi portafolio
 
-Una página con tres proyectos que se pueden ver, probar y entender por dentro. El botón **Boceto** muestra cómo está hecho cada uno.
+Soy Savier Torres Soto y estudio Ingeniería en TI en Loja, Ecuador. Hice esta página para mostrar tres de mis proyectos de forma que se puedan ver, probar y entender por dentro. El botón **Boceto** muestra cómo está hecho cada uno.
 
-## Proyectos que muestra
+## Mis proyectos
 
-- **PrediVenta:** estima las ventas de una tienda.
-- **Piano virtual con IA:** se toca en el aire, frente a dos cámaras. En la página hay una simulación de una octava.
-- **Este portafolio:** compara la versión anterior con la actual.
+- **PrediVenta:** una aplicación que estima cuánto venderá cada familia de productos en cada tienda.
+- **Piano virtual con IA:** un piano que se toca en el aire, frente a una o dos cámaras. En la página puse una simulación de una octava.
+- **Este portafolio:** comparo mi versión anterior con la actual.
 
 ## Cómo ejecutarlo
 
@@ -36,12 +36,16 @@ Abre `http://localhost:5173`.
 | `public/CV-SavierTorresSoto.pdf` | El CV que se descarga. Para actualizarlo, reemplaza el archivo sin cambiarle el nombre |
 | `src/styles/base.css` | Colores, letra y botones |
 
-## Hecho con
+## Con qué lo hice
 
-React, Vite y CSS propio con variables. El nombre de la portada se dibuja con Canvas y las notas del piano se generan con Web Audio. La letra es [Recursive](https://www.recursive.design), con licencia OFL y recortada a los caracteres del español.
+Usé React, Vite y CSS propio con variables. Dibujo el nombre de la portada con Canvas y genero las notas del piano con Web Audio. La letra es [Recursive](https://www.recursive.design), con licencia OFL; la recorté a los caracteres del español para que cargue más rápido.
 
-## Autoría
+## Cómo trabajé
 
-Savier Torres Soto definió el contenido, eligió la dirección de diseño y revisó cada etapa. El código se hizo con ayuda de IA.
+Definí el contenido, elegí la dirección de diseño y revisé cada etapa. Escribí el código con ayuda de IA.
 
-El piano parte de [virtualpiano](https://github.com/mherreradsci/virtualpiano), de mherreradsci.
+Para el piano partí de [virtualpiano](https://github.com/mherreradsci/virtualpiano), un proyecto abierto de mherreradsci, y le agregué mis aportes.
+
+## Contacto
+
+savidev@gmail.com
