@@ -2,15 +2,18 @@
 // Si un enlace o el correo está vacío (""), la página no lo muestra.
 export const personalInfo = {
   name: "Savier",
-  lastName: "Soto",
-  tagline: "Estudio Ingeniería en TI en Loja, Ecuador. Programo sistemas y aquí puedes probarlos y ver cómo están hechos.",
+  lastName: "Torres Soto",
+  tagline: "Desarrollo aplicaciones web con Python y React, y les integro modelos de machine learning.",
+  situacion: "Estudio Ingeniería en TI en Loja, Ecuador. Busco prácticas o empleo.",
   email: "savidev@gmail.com",
   github: "https://github.com/saviierr",
 };
 
 export const sobreMi = [
-  "Soy Savier Soto y curso séptimo ciclo de Ingeniería en Tecnologías de la Información en la UIDE, campus Loja.",
-  "Me gusta aprender construyendo, también con ayuda de IA, y entender lo que hago para poder explicarlo. Quiero crecer en desarrollo Full Stack, inteligencia artificial, nube y ciberseguridad.",
+  "Soy Savier Torres Soto y curso séptimo ciclo de Ingeniería en Tecnologías de la Información en la UIDE, campus Loja.",
+  "En octubre y noviembre de 2025 hice mis prácticas preprofesionales en TECNYCOMPSA, en Yantzaza. Atendí tickets de soporte, di mantenimiento a equipos y apoyé la instalación de redes de fibra óptica.",
+  "Me enfoco en el desarrollo Full Stack con Python e inteligencia artificial aplicada. Estoy aprendiendo computación en la nube y me interesa la ciberseguridad.",
+  "Me gusta aprender construyendo, también con ayuda de IA, y entender lo que hago para poder explicarlo.",
 ];
 
 export const prediventa = {

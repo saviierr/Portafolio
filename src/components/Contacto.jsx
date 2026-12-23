@@ -19,7 +19,7 @@ export default function Contacto() {
     <section id="contacto" className="cierre ancho">
       <h2 className="cierre-titulo">Contacto</h2>
       <div>
-        <p className="contacto-frase">Escríbeme sobre prácticas o proyectos.</p>
+        <p className="contacto-frase">Escríbeme sobre prácticas, empleo o proyectos.</p>
         {email && <a className="contacto-correo" href={`mailto:${email}`}>{email}</a>}
         <div className="contacto-acciones">
           {email && <button type="button" className="btn btn-lleno" onClick={copiar}>Copiar correo</button>}

@@ -8,6 +8,7 @@ export default function Proyectos() {
   return (
     <section id="proyectos" className="ancho">
       <h2 className="oculto">Proyectos</h2>
+      <p className="proyectos-ayuda">El botón Boceto, arriba, dibuja cómo está hecho cada proyecto.</p>
       <Proyecto proyecto={prediventa}>
         <VistaPrediventa plano={prediventa.plano} />
       </Proyecto>

@@ -1,4 +1,4 @@
-# Portafolio de Savier Soto
+# Portafolio de Savier Torres Soto
 
 Una página con tres proyectos que se pueden ver, probar y entender por dentro. El botón **Boceto** muestra cómo está hecho cada uno.
 
@@ -41,6 +41,6 @@ React, Vite y CSS propio con variables. El nombre de la portada se dibuja con Ca
 
 ## Autoría
 
-Savier Soto definió el contenido, eligió la dirección de diseño y revisó cada etapa. El código se hizo con ayuda de IA.
+Savier Torres Soto definió el contenido, eligió la dirección de diseño y revisó cada etapa. El código se hizo con ayuda de IA.
 
 El piano parte de [virtualpiano](https://github.com/mherreradsci/virtualpiano), de mherreradsci.

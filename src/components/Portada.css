@@ -10,15 +10,21 @@
   margin-top: clamp(1rem, 3vw, 2rem);
 }
 
+.portada-nombre {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 900;
+}
+
 .portada-frase {
-  max-width: 34ch;
+  max-width: 38ch;
   font-size: clamp(1.25rem, 2.6vw, 1.75rem);
   font-weight: 500;
   line-height: 1.35;
 }
 
-.portada-ayuda {
-  max-width: 44ch;
+.portada-situacion {
+  max-width: 48ch;
   margin-top: 0.75rem;
   color: var(--tinta2);
 }
