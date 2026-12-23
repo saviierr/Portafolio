@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
-import { useTheme } from './hooks/useTheme';
-import Navbar from './components/layout/Navbar';
+import Cabecera from './components/Cabecera';
 import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
 import About from './components/sections/About';
@@ -22,12 +21,11 @@ function useReveal() {
 }
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
   useReveal();
 
   return (
-    <div className="min-h-full" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+    <div className="min-h-full">
+      <Cabecera />
       <main>
         <Hero />
         <About />

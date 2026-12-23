@@ -1,0 +1,101 @@
+@import '@fontsource-variable/recursive/casl.css';
+
+/* Tinta: la página terminada, de día */
+:root {
+  --papel: #ffffff;
+  --papel2: #eaf1f7;
+  --tinta: #12162b;
+  --tinta2: #4a5068;
+  --enlace: #1556a8;
+  --lapiz: #6bb9e4; /* solo líneas de boceto, nunca texto */
+  --trazo: 0; /* forma de la letra: 0 recta, 1 casi manuscrita */
+  color-scheme: light;
+  scroll-padding-top: 4.125rem; /* alto de la cabecera */
+}
+
+:root.noche {
+  --papel: #12162b;
+  --papel2: #1c2340;
+  --tinta: #f4f7fb;
+  --tinta2: #b4bdd2;
+  --enlace: #8fd0f3;
+  color-scheme: dark;
+}
+
+:root.boceto {
+  --trazo: 1;
+}
+
+body {
+  background-color: var(--papel);
+  color: var(--tinta);
+  font-family: 'Recursive Variable', system-ui, sans-serif;
+  font-variation-settings: 'CASL' var(--trazo);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  font-variation-settings: inherit;
+}
+
+/* Cuadrícula de papel milimetrado */
+.boceto body {
+  --linea: color-mix(in srgb, var(--lapiz) 22%, transparent);
+  background-image:
+    linear-gradient(var(--linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--enlace);
+  outline-offset: 3px;
+}
+
+.ancho {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--papel2);
+}
+
+.btn-lleno,
+.btn[aria-pressed='true'] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.btn-lleno:hover,
+.btn[aria-pressed='true']:hover {
+  background: var(--enlace);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

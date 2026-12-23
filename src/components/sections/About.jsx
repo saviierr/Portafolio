@@ -2,7 +2,7 @@ import { about } from '../../data/portfolio';
 
 export default function About() {
   return (
-    <section id="sobre-mí" className="py-28 relative">
+    <section id="sobre-mi" className="py-28 relative">
       <div className="max-w-6xl mx-auto px-6">
 
         {/* Text */}

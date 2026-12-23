@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,600;1,700;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -11,47 +9,26 @@
   --color-amber: #C17A2A;
   --color-amber-light: #D4924A;
   --color-amber-pale: #F0E0C8;
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Recursive Variable', system-ui, sans-serif;
+  --font-body: 'Recursive Variable', system-ui, sans-serif;
 }
 
-/* ─── Semantic Color Tokens ─────────────────────────────────────────────── */
+/* ─── Puente temporal ─────────────────────────────────────────────────────
+   Las secciones viejas usan estos nombres; aquí toman los colores nuevos.
+   Se borra en la Etapa 5. */
 :root {
-  --c-bg:          #F4EDE4;
-  --c-bg-alt:      #EDE3D6;
-  --c-surface:     #E4D9CC;
-  --c-ink:         #1A1210;
-  --c-ink-mid:     #3D2E27;
-  --c-ink-muted:   #7A6458;
-  --c-amber:       #C17A2A;
-  --c-amber-hover: #D4924A;
-  --c-border:      rgba(26,18,16,0.08);
-  --c-border-mid:  rgba(26,18,16,0.15);
-  --c-border-strong: rgba(26,18,16,0.25);
-  --c-shadow:      0 20px 60px rgba(26,18,16,0.12);
-}
-
-.dark {
-  /* Fondo: marrón oscuro cálido — misma temperatura de color que el crema, solo invertida */
-  --c-bg:          #1A1210;   /* warm dark charcoal — mismo tono que la tinta del diseño */
-  --c-bg-alt:      #221610;   /* sección alternativa — ligeramente más cálida */
-  --c-surface:     #2E1E14;   /* cards / inputs */
-
-  /* Texto: crema y dorado-tostado — no blanco puro, tonos cálidos */
-  --c-ink:         #F2E8D4;   /* texto principal — crema cálida, legible */
-  --c-ink-mid:     #CEB880;   /* subtítulo / "Full Stack Developer" — dorado tostado */
-  --c-ink-muted:   #9E8060;   /* texto apagado — subido vs modo claro para mantener contraste */
-
-  /* Acento: ámbar ligeramente más vibrante sobre fondos oscuros */
-  --c-amber:       #DC9848;   /* más saturado que en light para compensar el fondo oscuro */
-  --c-amber-hover: #ECAA58;
-
-  /* Bordes: suaves y cálidos — NO blanco puro */
-  --c-border:        rgba(242,232,210,0.08);
-  --c-border-mid:    rgba(242,232,210,0.14);
-  --c-border-strong: rgba(242,232,210,0.20);  /* suave — no duro como blanco */
-
-  --c-shadow:      0 20px 60px rgba(0,0,0,0.55);
+  --c-bg:            var(--papel);
+  --c-bg-alt:        var(--papel2);
+  --c-surface:       var(--papel2);
+  --c-ink:           var(--tinta);
+  --c-ink-mid:       var(--tinta);
+  --c-ink-muted:     var(--tinta2);
+  --c-amber:         var(--enlace);
+  --c-amber-hover:   var(--enlace);
+  --c-border:        color-mix(in srgb, var(--tinta) 15%, transparent);
+  --c-border-mid:    color-mix(in srgb, var(--tinta) 30%, transparent);
+  --c-border-strong: color-mix(in srgb, var(--tinta) 50%, transparent);
+  --c-shadow:        none;
 }
 
 /* ─── Base ───────────────────────────────────────────────────────────────── */
@@ -70,13 +47,6 @@ html {
   scrollbar-color: var(--c-amber) transparent;
   /* Smooth theme transition */
   transition: color-scheme 0.3s;
-}
-
-body {
-  background-color: var(--c-bg);
-  color: var(--c-ink);
-  font-family: 'Inter', system-ui, sans-serif;
-  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 ::-webkit-scrollbar { width: 4px; }
@@ -175,11 +145,11 @@ body {
 .reveal-delay-4 { transition-delay: 0.4s; }
 
 /* ─── Typography ─────────────────────────────────────────────────────────── */
-.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.font-display { font-family: inherit; font-style: normal; font-weight: 900; }
 
 /* ─── Section label ──────────────────────────────────────────────────────── */
 .section-label {
-  font-family: 'Inter', sans-serif;
+  font-family: inherit;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -204,51 +174,6 @@ body {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .ink-underline:hover::after { transform: scaleX(1); }
-
-/* ─── Nav link ───────────────────────────────────────────────────────────── */
-.nav-link {
-  position: relative;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  color: var(--c-ink-mid);
-  text-decoration: none;
-  transition: color 0.25s ease;
-  padding-bottom: 2px;
-}
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px; left: 0;
-  width: 100%; height: 1px;
-  background: var(--c-amber);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.nav-link:hover { color: var(--c-ink); }
-.nav-link:hover::after { transform: scaleX(1); }
-
-/* Active nav link */
-.nav-link.active {
-  color: var(--c-amber);
-}
-.nav-link.active::after {
-  transform: scaleX(1);
-  background: var(--c-amber);
-  opacity: 0.6;
-}
-
-/* ─── Scroll progress bar ────────────────────────────────────────────────── */
-.scroll-progress {
-  position: absolute;
-  bottom: 0; left: 0;
-  height: 2px;
-  background: var(--c-amber);
-  transform-origin: left;
-  transition: transform 0.1s linear, opacity 0.3s;
-  pointer-events: none;
-  opacity: 0.85;
-}
 
 /* ─── Project card ───────────────────────────────────────────────────────── */
 .project-card {
@@ -321,7 +246,7 @@ body {
   font-size: 0.875rem;
   border-radius: 2px;
   outline: none;
-  font-family: 'Inter', sans-serif;
+  font-family: inherit;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .contact-input::placeholder { color: #7A6458; }
@@ -335,8 +260,8 @@ body {
   width: 100%;
   padding: 1rem;
   background: var(--c-amber);
-  color: #1A1210;
-  font-family: 'Inter', sans-serif;
+  color: var(--papel);
+  font-family: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -366,9 +291,4 @@ body {
 }
 .submit-btn:active {
   transform: translateY(0);
-}
-
-/* ─── Dark mode: Navbar backdrop ─────────────────────────────────────────── */
-.dark .nav-scrolled {
-  background: rgba(20, 16, 14, 0.90) !important;
 }
