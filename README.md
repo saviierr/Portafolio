@@ -33,6 +33,7 @@ Abre `http://localhost:5173`.
 | `src/data/portfolio.js` | Todos los textos y enlaces. Para cambiar el contenido, basta con editar este archivo |
 | `src/components/` | Cabecera, portada, proyectos, habilidades, sobre mí y contacto |
 | `src/components/vistas/` | La visualización de cada proyecto |
+| `public/CV-SavierTorresSoto.pdf` | El CV que se descarga. Para actualizarlo, reemplaza el archivo sin cambiarle el nombre |
 | `src/styles/base.css` | Colores, letra y botones |
 
 ## Hecho con

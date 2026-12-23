@@ -7,6 +7,7 @@ export const personalInfo = {
   situacion: "Estudio Ingeniería en TI en Loja, Ecuador. Busco prácticas o empleo.",
   email: "savidev@gmail.com",
   github: "https://github.com/saviierr",
+  cv: "/CV-SavierTorresSoto.pdf",
 };
 
 export const sobreMi = [
@@ -123,6 +124,7 @@ export const habilidades = [
       { nombre: "AWS: EC2, S3 y Bedrock", uso: "Publiqué una API en un servidor. Con otra guardé archivos y generé texto." },
       { nombre: "Azure: Blob Storage y OpenAI", uso: "Adapté la API de archivos y texto, con enlaces que vencen." },
       { nombre: "Node.js y Express", uso: "La API que conecté con AWS y Azure." },
+      { nombre: "Flutter", uso: "Aplicaciones móviles con mapas, cámara y base de datos local." },
       { nombre: "SQLAlchemy", uso: "Una API de estudiantes con base de datos PostgreSQL." },
     ],
   },

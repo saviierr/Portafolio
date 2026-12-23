@@ -3,7 +3,7 @@ import { personalInfo } from '../data/portfolio';
 import './Cierre.css';
 
 export default function Contacto() {
-  const { email, github } = personalInfo;
+  const { email, github, cv } = personalInfo;
   const [aviso, setAviso] = useState('');
 
   async function copiar() {
@@ -23,6 +23,7 @@ export default function Contacto() {
         {email && <a className="contacto-correo" href={`mailto:${email}`}>{email}</a>}
         <div className="contacto-acciones">
           {email && <button type="button" className="btn btn-lleno" onClick={copiar}>Copiar correo</button>}
+          {cv && <a className="btn" href={cv} download>Descargar CV</a>}
           {github && <a className="btn" href={github}>GitHub</a>}
         </div>
         <p className="contacto-aviso" role="status">{aviso}</p>
