@@ -1,0 +1,63 @@
+/* Sobre mí y Contacto: título a un lado, contenido al otro */
+.cierre {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  border-top: 2px solid var(--tinta);
+}
+
+.cierre-titulo {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.sobre-texto {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 56ch;
+  font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
+  line-height: 1.6;
+}
+
+.contacto-frase {
+  font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
+}
+
+.contacto-correo {
+  display: inline-block;
+  margin-block: 0.75rem 1.5rem;
+  color: var(--enlace);
+  font-size: clamp(1.5rem, 6.5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-decoration: underline 3px var(--lapiz);
+  text-underline-offset: 0.2em;
+}
+
+.contacto-correo:hover {
+  text-decoration-color: currentColor;
+}
+
+.contacto-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Reserva el lugar para que la página no salte al copiar */
+.contacto-aviso {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  color: var(--tinta2);
+}
+
+@media (max-width: 760px) {
+  .cierre {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

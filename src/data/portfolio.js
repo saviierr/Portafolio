@@ -3,23 +3,14 @@
 export const personalInfo = {
   name: "Savier",
   lastName: "Soto",
-  role: "Estudiante de Ingeniería en TI",
   tagline: "Estudio Ingeniería en TI en Loja, Ecuador. Programo sistemas y aquí puedes probarlos y ver cómo están hechos.",
   email: "savidev@gmail.com",
   github: "https://github.com/saviierr",
-  linkedin: "",
-  location: "Loja, Ecuador",
 };
 
-export const about = [
-  "Soy Savier Soto, estudiante de Ingeniería en Tecnologías de la Información en la Universidad Internacional del Ecuador (UIDE), campus Loja.",
-  "Me interesan el desarrollo Full Stack, la nube, la ciberseguridad y la experiencia de usuario. Me gusta entender lo que construyo y poder explicar por qué está hecho así.",
-];
-
-export const skills = [
-  { group: "Backend", items: ["Python", "FastAPI", "Node.js", "Express", "PostgreSQL", "SQLAlchemy"] },
-  { group: "Nube y DevOps", items: ["AWS", "Azure", "Docker", "GitLab CI/CD"] },
-  { group: "Interfaces", items: ["Figma", "React", "UX/UI"] },
+export const sobreMi = [
+  "Soy Savier Soto y curso séptimo ciclo de Ingeniería en Tecnologías de la Información en la UIDE, campus Loja.",
+  "Me gusta aprender construyendo, también con ayuda de IA, y entender lo que hago para poder explicarlo. Quiero crecer en desarrollo Full Stack, inteligencia artificial, nube y ciberseguridad.",
 ];
 
 export const prediventa = {
@@ -50,14 +41,15 @@ export const piano = {
   ficha: [
     { titulo: "Problema", texto: "Para practicar piano hace falta tener uno cerca." },
     { titulo: "Solución", texto: "Un piano de 37 teclas que se toca en el aire. Dos cámaras calculan a qué distancia está cada dedo y suena la tecla que cruzas." },
-    { titulo: "Mi parte", texto: "Partí de virtualpiano, un proyecto abierto de mherreradsci. Lo adapté de Linux a Windows, configuré el sonido, agregué una prueba de cámaras y escribí la guía de instalación." },
-    { titulo: "Resultado", texto: "Toca tres octavas con sonido de piano y muestra en pantalla la posición del dedo en tres dimensiones." },
+    { titulo: "Mi parte", texto: "Partí de virtualpiano, un proyecto abierto de mherreradsci que ya detectaba las manos. Lo adapté de Linux a Windows y, con ayuda de IA, le agregué un tutor que te guía nota por nota, volumen según la rapidez del dedo, calibración y un modo de una sola cámara." },
+    { titulo: "Resultado", texto: "El tutor marca aciertos y errores, y al final da tu porcentaje. Con una cámara acertó las 64 notas de una prueba con fotos de manos y el empuje simulado. Lo que agregué al modo de dos cámaras solo está probado en simulación." },
   ],
   plano: [
     { pieza: "Dos cámaras", funcion: "graban tus manos a la vez." },
     { pieza: "MediaPipe", funcion: "ubica las yemas en cada imagen." },
     { pieza: "Visión estéreo", funcion: "compara ambas y calcula la distancia." },
     { pieza: "Teclado virtual", funcion: "decide qué tecla cruzó el dedo." },
+    { pieza: "Tutor", funcion: "compara la nota con la canción." },
     { pieza: "FluidSynth", funcion: "hace sonar la nota." },
   ],
   enlaces: [
