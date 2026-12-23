@@ -2,6 +2,8 @@
 
 Soy Savier Torres Soto y estudio Ingeniería en TI en Loja, Ecuador. Hice esta página para mostrar tres de mis proyectos de forma que se puedan ver, probar y entender por dentro. El botón **Boceto** muestra cómo está hecho cada uno.
 
+**[Ver el portafolio en línea](https://savier-torres.onrender.com/)**
+
 ## Mis proyectos
 
 - **PrediVenta:** una aplicación que estima cuánto venderá cada familia de productos en cada tienda.
@@ -34,6 +36,7 @@ Abre `http://localhost:5173`.
 | `src/components/` | Cabecera, portada, proyectos, habilidades, sobre mí y contacto |
 | `src/components/vistas/` | La visualización de cada proyecto |
 | `public/CV-SavierTorresSoto.pdf` | El CV que se descarga. Para actualizarlo, reemplaza el archivo sin cambiarle el nombre |
+| `public/vista-previa.png` | La imagen que aparece al compartir el enlace |
 | `src/styles/base.css` | Colores, letra y botones |
 
 ## Con qué lo hice

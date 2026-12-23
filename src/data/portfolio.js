@@ -82,11 +82,11 @@ export const piano = {
 
 export const portafolio = {
   nombre: "Este portafolio",
-  estado: "Proyecto personal, en desarrollo",
+  estado: "Proyecto personal, en línea",
   ficha: [
     { titulo: "Problema", texto: "La versión anterior mostraba un ojo gigante y no decía qué sé programar." },
     { titulo: "Solución", texto: "Tres proyectos con algo que ver o probar, y un botón que enseña cómo está hecho cada uno." },
-    { titulo: "Mi parte", texto: "Definí el contenido, elegí la dirección y revisé cada etapa. El código se hizo con ayuda de IA." },
+    { titulo: "Mi parte", texto: "Definí el contenido, elegí la dirección y revisé cada etapa. Escribí el código con ayuda de IA." },
     { titulo: "Decisión", texto: "Quitar Tailwind y las librerías de animación. La página se ve igual y solo depende de React." },
     { titulo: "Resultado", texto: "El contraste mínimo del texto subió de 2,97 a 7,17 y la imagen más pesada bajó de 672 a 123 KB. Toda la página se puede usar solo con el teclado." },
   ],
@@ -102,7 +102,9 @@ export const portafolio = {
     { nombre: "Canvas", uso: "dibuja la tinta del nombre según la luz." },
     { nombre: "Web Audio", uso: "genera las notas del piano sin archivos de sonido." },
   ],
-  enlaces: [],
+  enlaces: [
+    { texto: "Ver código", url: "https://github.com/saviierr/Portafolio" },
+  ],
 };
 
 // Solo tecnologías con evidencia. Al agregar una, di dónde se usó.
