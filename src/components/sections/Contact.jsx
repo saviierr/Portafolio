@@ -1,4 +1,3 @@
-import { InkEyeIllustration } from '../ui/Illustrations';
 import { personalInfo } from '../../data/portfolio';
 
 export default function Contact() {
@@ -47,11 +46,6 @@ export default function Contact() {
                 <span className="text-sm" style={{ color: 'rgba(224,210,190,0.8)' }}>{value}</span>
               </div>
             ))}
-          </div>
-
-          {/* Ink eye decoration */}
-          <div className="mt-12 opacity-20 animate-drift-slow">
-            <InkEyeIllustration className="w-32 h-32" style={{ color: '#F4EDE4' }} />
           </div>
         </div>
 

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import Cabecera from './components/Cabecera';
+import Portada from './components/Portada';
 import Footer from './components/layout/Footer';
-import Hero from './components/sections/Hero';
 import About from './components/sections/About';
 import Projects from './components/sections/Projects';
 import Skills from './components/sections/Skills';
@@ -27,7 +27,7 @@ export default function App() {
     <div className="min-h-full">
       <Cabecera />
       <main>
-        <Hero />
+        <Portada />
         <About />
         <Projects />
         <Skills />

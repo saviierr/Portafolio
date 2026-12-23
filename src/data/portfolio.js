@@ -2,8 +2,9 @@
 // Si un enlace o el correo está vacío (""), la página no lo muestra.
 export const personalInfo = {
   name: "Savier",
+  lastName: "Soto",
   role: "Estudiante de Ingeniería en TI",
-  tagline: "Aprendo construyendo: APIs, despliegues en la nube e interfaces.",
+  tagline: "Estudio Ingeniería en TI en Loja, Ecuador. Programo sistemas y aquí puedes probarlos y ver cómo están hechos.",
   email: "savidev@gmail.com",
   github: "https://github.com/saviierr",
   linkedin: "",
