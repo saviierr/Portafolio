@@ -16,7 +16,7 @@ export default function VistaPortafolio({ plano }) {
           width="1200"
           height="796"
           loading="lazy"
-          alt="Versión actual: el nombre Savier relleno de líneas de tinta sobre fondo blanco."
+          alt="Versión actual: el titular «Aplicaciones web que aprenden de los datos» sobre el nombre en contorno, con piezas de pixel art y un carrusel de proyectos."
         />
         <img
           className="comparador-antes"

@@ -44,7 +44,7 @@
   position: absolute;
   inset-block: 0;
   left: var(--corte);
-  width: 4px;
+  width: 2px;
   background: var(--enlace);
   transform: translateX(-50%);
   pointer-events: none;
@@ -64,9 +64,18 @@
   left: 50%;
   width: 28px;
   height: 44px;
-  border: 4px solid var(--enlace);
+  border: 2px solid var(--enlace);
+  border-radius: 999px;
   background: var(--papel);
+  box-shadow: var(--sombra);
   transform: translate(-50%, -50%);
+}
+
+/* En pantallas angostas el plano va debajo: solo queda la versión actual */
+@media (max-width: 560px) {
+  .boceto .marco > .comparador-antes {
+    visibility: hidden;
+  }
 }
 
 .comparador-pie {

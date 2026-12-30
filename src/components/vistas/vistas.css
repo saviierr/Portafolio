@@ -1,7 +1,8 @@
 .marco {
   position: relative;
   overflow: hidden;
-  border: 2px solid var(--tinta);
+  border: 1px solid var(--borde);
+  border-radius: var(--redondeo-chico);
 }
 
 .marco > img {

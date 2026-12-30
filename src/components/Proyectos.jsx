@@ -7,15 +7,14 @@ import VistaPrediventa from './vistas/VistaPrediventa';
 export default function Proyectos() {
   return (
     <section id="proyectos" className="ancho">
-      <h2 className="oculto">Proyectos</h2>
-      <p className="proyectos-ayuda">El botón Boceto, arriba, dibuja cómo está hecho cada proyecto.</p>
+      <h2 className="titulo">Proyectos</h2>
       <Proyecto proyecto={prediventa}>
         <VistaPrediventa plano={prediventa.plano} />
       </Proyecto>
       <Proyecto proyecto={piano} amplio>
         <VistaPiano plano={piano.plano} />
       </Proyecto>
-      <Proyecto proyecto={portafolio}>
+      <Proyecto proyecto={portafolio} invertida>
         <VistaPortafolio plano={portafolio.plano} />
       </Proyecto>
     </section>

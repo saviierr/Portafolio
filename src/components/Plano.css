@@ -21,14 +21,15 @@
 .plano-fila li {
   position: relative;
   padding: 0.55rem 0.9rem;
-  border: 2px dashed var(--lapiz);
+  border: 1px dashed var(--lapiz);
+  border-radius: 12px;
   background: var(--papel);
   line-height: 1.35;
 }
 
 .plano strong,
 .plano-fila strong {
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* Versión en fila, debajo de la visualización */
@@ -51,15 +52,20 @@
 .plano li + li::before {
   content: '';
   position: absolute;
-  bottom: calc(100% + 2px);
+  bottom: calc(100% + 1px);
   left: 1.5rem;
-  height: calc(1.5rem - 2px);
-  border-left: 2px dashed var(--lapiz);
+  height: calc(1.5rem - 1px);
+  border-left: 1px dashed var(--lapiz);
 }
 
 @media (max-width: 560px) {
   .plano {
     gap: 0.6rem;
+  }
+
+  /* La imagen queda muy baja: el plano va debajo para que no se recorte */
+  .boceto .plano {
+    position: relative;
   }
 
   .plano li {
@@ -69,7 +75,7 @@
   }
 
   .plano li + li::before {
-    height: calc(0.6rem - 2px);
+    height: calc(0.6rem - 1px);
   }
 }
 
@@ -84,6 +90,6 @@
   }
 
   .plano li + li::before {
-    height: calc(0.3rem - 2px);
+    height: calc(0.3rem - 1px);
   }
 }

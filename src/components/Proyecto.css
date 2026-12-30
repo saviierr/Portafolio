@@ -1,97 +1,282 @@
-.proyectos-ayuda {
-  margin-bottom: 1rem;
-  color: var(--tinta2);
+#proyectos {
+  padding-block: clamp(3rem, 5vw, 4.5rem);
 }
 
+#proyectos > .titulo {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.proyecto + .proyecto {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+}
+
+/* Carpeta: una pestaña unida al panel con una curva cóncava */
 .proyecto {
+  --filo: var(--borde);
+  --curva: 20px;
+}
+
+.proyecto-pestana {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  max-width: calc(100% - var(--curva) - var(--redondeo));
+  margin-bottom: -1px; /* tapa el borde del panel: no se ve la costura */
+  padding: 0.85rem 1rem 0.5rem clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--filo);
+  border-bottom: 0;
+  border-radius: var(--redondeo-chico) var(--redondeo-chico) 0 0;
+  background: var(--papel2);
+  color: var(--tinta2);
+  line-height: 1.35;
+}
+
+.proyecto-pestana::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 100%;
+  width: var(--curva);
+  height: var(--curva);
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent calc(var(--curva) - 1px),
+    var(--filo) calc(var(--curva) - 1px) var(--curva),
+    var(--papel2) var(--curva)
+  );
+}
+
+.proyecto-icono {
+  flex: none;
+  color: var(--tinta);
+}
+
+.proyecto-icono svg {
+  width: 32px;
+  height: 32px;
+}
+
+.proyecto-panel {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: start;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  padding-block: clamp(3rem, 7vw, 5.5rem);
-  border-top: 2px solid var(--tinta);
+  grid-template-areas:
+    'vista cabecera'
+    'cifras cifras'
+    'acciones acciones'
+    'caso caso';
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1rem, 4vw, 3rem);
+  border: 1px solid var(--filo);
+  border-radius: 0 var(--redondeo) var(--redondeo) var(--redondeo);
+  background-color: var(--papel2);
+}
+
+.proyecto-invertida .proyecto-panel {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    'cabecera vista'
+    'cifras cifras'
+    'acciones acciones'
+    'caso caso';
+}
+
+.proyecto-amplio .proyecto-panel {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'cabecera'
+    'vista'
+    'cifras'
+    'acciones'
+    'caso';
+}
+
+.proyecto-cabecera {
+  grid-area: cabecera;
+  min-width: 0;
 }
 
 .proyecto-nombre {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 900;
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  font-weight: 600;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-.proyecto-estado,
-.proyecto-aviso {
-  color: var(--tinta2);
-}
-
-.proyecto-estado {
-  margin: 0.5rem 0 1.5rem;
-}
-
-.proyecto-aviso {
-  max-width: 48ch;
+.proyecto-resumen {
+  max-width: 46ch;
   margin-top: 1rem;
+  color: var(--tinta2);
+  font-size: 1.25rem;
+  line-height: 1.5;
 }
 
-.proyecto-ficha {
-  display: grid;
-  gap: 1.1rem;
-  max-width: 52ch;
-  margin-bottom: 1.75rem;
-  line-height: 1.6;
-}
-
-.proyecto-ficha dt {
-  font-weight: 800;
-}
-
-.proyecto-enlaces {
+.proyecto-enlaces,
+.proyecto-acciones {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
 
-/* Siempre a la vista y a todo el ancho */
-.proyecto-stack {
-  grid-column: 1 / -1;
+.proyecto-enlaces {
+  margin-top: 1.5rem;
 }
 
-.proyecto-stack h4 {
-  margin-bottom: 1rem;
-  font-size: 1.25rem;
-  font-weight: 800;
+.proyecto-aviso {
+  max-width: 48ch;
+  margin-top: 0.75rem;
+  color: var(--tinta2);
+  font-size: 0.9375rem;
 }
 
-.proyecto-stack dl {
+.proyecto-vista {
+  grid-area: vista;
+  min-width: 0;
+}
+
+.proyecto-cifras {
+  grid-area: cifras;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 1rem 2.5rem;
-  line-height: 1.5;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.proyecto-stack dt {
-  color: var(--enlace);
-  font-weight: 800;
+.proyecto-cifras > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-inline: clamp(0.75rem, 2.5vw, 2rem);
 }
 
-/* Visualización a todo el ancho: la ficha se reparte en dos columnas */
-.proyecto-amplio {
-  grid-template-columns: minmax(0, 1fr);
+.proyecto-cifras > div:first-child {
+  padding-left: 0;
 }
 
-.proyecto-amplio .proyecto-ficha {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: 1.1rem 3rem;
-  max-width: none;
+.proyecto-cifras > div + div {
+  border-left: 1px solid var(--borde);
 }
 
-.proyecto-amplio .proyecto-ficha dd {
+/* El valor se ve primero, aunque en el HTML va después de su texto */
+.proyecto-cifras dd {
+  order: -1;
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.proyecto-cifras dt {
+  max-width: 32ch;
+  color: var(--tinta2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.proyecto-acciones {
+  grid-area: acciones;
+}
+
+/* Sobre el panel gris, los botones secundarios van en papel */
+.proyecto-panel .btn:not(.btn-lleno, [aria-pressed='true'], [aria-expanded='true']) {
+  background: var(--papel);
+  box-shadow: inset 0 0 0 1px var(--borde);
+}
+
+.proyecto-panel .btn:not(.btn-lleno, [aria-pressed='true'], [aria-expanded='true']):hover {
+  background: var(--borde);
+}
+
+/* En pantallas muy angostas los textos largos pueden partirse */
+.proyecto-panel .btn {
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}
+
+.proyecto-caso {
+  grid-area: caso;
+  min-width: 0;
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--borde);
+  line-height: 1.55;
+}
+
+.proyecto-ficha,
+.proyecto-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem 2.5rem;
+}
+
+.proyecto-caso dt {
+  font-weight: 600;
+}
+
+.proyecto-caso dd {
   max-width: 52ch;
+  color: var(--tinta2);
 }
 
-@media (max-width: 760px) {
-  .proyecto {
+.proyecto-caso h4 {
+  margin: 2rem 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Cómo está hecho: papel milimetrado y borde de lápiz */
+.proyecto.boceto {
+  --filo: var(--lapiz);
+}
+
+.boceto .proyecto-pestana {
+  border-style: dashed;
+}
+
+.boceto .proyecto-panel {
+  --raya: color-mix(in srgb, var(--lapiz) 22%, transparent);
+  border-style: dashed;
+  background-image:
+    linear-gradient(var(--raya) 1px, transparent 1px),
+    linear-gradient(90deg, var(--raya) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (max-width: 860px) {
+  .proyecto .proyecto-panel {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'cabecera'
+      'vista'
+      'cifras'
+      'acciones'
+      'caso';
+  }
+}
+
+@media (max-width: 640px) {
+  .proyecto-cifras {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proyecto-cifras > div {
+    padding: 1rem 0;
+  }
+
+  .proyecto-cifras > div:first-child {
+    padding-top: 0;
+  }
+
+  .proyecto-cifras > div:last-child {
+    padding-bottom: 0;
+  }
+
+  .proyecto-cifras > div + div {
+    border-top: 1px solid var(--borde);
+    border-left: 0;
   }
 }
