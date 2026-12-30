@@ -1,33 +1,58 @@
-.habilidades {
-  display: grid;
-  gap: 2.5rem;
+#habilidades {
+  padding-block: clamp(3rem, 5vw, 4.5rem);
 }
 
-.habilidades h3 {
-  margin-bottom: 0.75rem;
-  font-size: 1.25rem;
-  font-weight: 800;
+#habilidades > .titulo {
+  max-width: 18ch;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
 }
 
-.habilidades dl > div {
+.habilidades-grupo {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 0.25rem 1.5rem;
-  padding-block: 0.625rem;
-  border-top: 1px solid var(--tinta2);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: start;
+  gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.habilidades-grupo + .habilidades-grupo {
+  border-top: 1px solid var(--borde);
+}
+
+/* El nombre del grupo acompaña mientras se recorre su lista */
+.habilidades-grupo h3 {
+  position: sticky;
+  top: 6rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.habilidades-grupo dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2.5rem;
   line-height: 1.5;
 }
 
-.habilidades dt {
-  font-weight: 700;
+.habilidades-grupo dt {
+  font-size: 1.0625rem;
+  font-weight: 600;
 }
 
-.habilidades dd {
+.habilidades-grupo dd {
+  margin-top: 0.25rem;
   color: var(--tinta2);
 }
 
-@media (max-width: 560px) {
-  .habilidades dl > div {
+@media (max-width: 640px) {
+  .habilidades-grupo,
+  .habilidades-grupo dl {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .habilidades-grupo h3 {
+    position: static;
   }
 }
