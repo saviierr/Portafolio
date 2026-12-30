@@ -1,0 +1,115 @@
+.contacto {
+  --claro: var(--papel);
+  --oscuro: var(--tinta);
+  padding-block: clamp(4.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.contacto-etiqueta {
+  margin-bottom: 1rem;
+  color: var(--tinta2);
+}
+
+.contacto-titulo {
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 7.2vw, 5.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.contacto-frase {
+  margin-top: 1.5rem;
+  color: var(--tinta2);
+  font-size: 1.25rem;
+}
+
+/* El correo ocupa el doble que los demás */
+.contacto-canales {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: clamp(2rem, 4vw, 3rem) 1.5rem;
+}
+
+.contacto-canales li {
+  display: grid;
+  min-width: 0;
+}
+
+.contacto-canales a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--redondeo-chico);
+  background: var(--papel2);
+  transition: transform 0.2s var(--suave), border-color 0.2s;
+}
+
+.contacto-canales a:hover {
+  border-color: var(--tinta2);
+  transform: translateY(-3px);
+}
+
+.contacto-canales svg {
+  width: 40px;
+  height: 40px;
+}
+
+.contacto-canales a > span {
+  display: grid;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.contacto-canales strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.contacto-canales strong + span {
+  color: var(--tinta2);
+}
+
+.contacto-canales .contacto-principal a {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+/* Sobre la tarjeta llena, el icono cambia tinta por papel */
+.contacto-principal svg {
+  --tinta: var(--claro);
+  --papel: var(--oscuro);
+}
+
+.contacto-canales .contacto-principal strong + span {
+  color: var(--papel);
+}
+
+/* Reserva el lugar para que la página no salte al copiar */
+.contacto-aviso {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  color: var(--tinta2);
+}
+
+@media (max-width: 760px) {
+  .contacto-canales {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contacto-principal {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .contacto-canales {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

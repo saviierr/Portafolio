@@ -3,6 +3,7 @@ import Contacto from './components/Contacto';
 import Habilidades from './components/Habilidades';
 import Hilo from './components/Hilo';
 import Origen from './components/Origen';
+import Pie from './components/Pie';
 import Portada from './components/Portada';
 import Proyectos from './components/Proyectos';
 import SobreMi from './components/SobreMi';
@@ -21,6 +22,7 @@ export default function App() {
         <Contacto />
         <Hilo recorrido={recorridoPagina} />
       </main>
+      <Pie />
     </>
   );
 }
