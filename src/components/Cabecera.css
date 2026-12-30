@@ -1,44 +1,88 @@
+/* Flota sobre la página: solo las dos píldoras reciben clics */
 .cabecera {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--papel);
-  border-bottom: 2px solid var(--tinta);
-  transition: background-color 0.25s;
+  height: 5rem;
+  margin-bottom: -5rem;
+  pointer-events: none;
 }
 
 .cabecera-fila {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
-  min-height: 4rem;
+  height: 100%;
 }
 
-.cabecera-enlaces {
-  display: flex;
-  gap: 1.5rem;
-  margin-right: auto;
+.vidrio {
+  border-radius: 999px;
+  background: var(--vidrio);
+  box-shadow: var(--sombra);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  pointer-events: auto;
 }
 
-.cabecera-enlaces a {
+.cabecera-nombre {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  color: var(--tinta);
+  height: 52px;
+  padding-inline: 1.25rem;
+  font-size: 1.0625rem;
   font-weight: 600;
-  text-decoration: none;
+  letter-spacing: -0.03em;
+  white-space: pre;
 }
 
-.cabecera-enlaces a:hover {
-  text-decoration: underline 3px var(--lapiz);
-  text-underline-offset: 0.3em;
+.cabecera-menu,
+.cabecera-menu nav {
+  display: flex;
+  align-items: center;
+}
+
+.cabecera-menu {
+  height: 52px;
+  padding: 4px;
+}
+
+.cabecera-menu a,
+.cabecera-menu button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  color: var(--tinta);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cabecera-menu a:hover,
+.cabecera-menu button:hover {
+  background: color-mix(in srgb, var(--tinta) 8%, transparent);
+  color: var(--tinta);
+}
+
+.cabecera-menu button {
+  width: 44px;
+  padding: 0;
+}
+
+.cabecera-menu svg {
+  width: 20px;
+  height: 20px;
 }
 
 .cabecera-saltar {
   position: absolute;
-  top: 0.5rem;
+  top: 1rem;
   left: 1rem;
   z-index: 1;
+  pointer-events: auto;
 }
 
 .cabecera-saltar:not(:focus) {
@@ -46,33 +90,38 @@
   pointer-events: none;
 }
 
-/* En celular todo cabe en una fila; «Habilidades» y «Sobre mí» se alcanzan bajando */
-@media (max-width: 560px) {
-  .cabecera-extra {
+/* En celular, «Habilidades» y «Sobre mí» se alcanzan bajando */
+@media (max-width: 640px) {
+  .cabecera {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cabecera[data-aparte]:not(:focus-within) {
+    transform: translateY(-160%);
+  }
+
+  .vidrio {
+    background: var(--papel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .cabecera-extra,
+  .cabecera-nombre span {
     display: none !important;
   }
 
-  .cabecera-enlaces {
-    gap: 0.75rem;
-  }
-
-  .cabecera-fila {
-    gap: 0.5rem;
-    font-size: 0.9375rem;
-  }
-
-  .cabecera-fila .btn {
-    padding-inline: 0.6rem;
-    font-size: 0.9375rem;
+  .cabecera-menu a {
+    padding-inline: 0.7rem;
   }
 }
 
 @media (max-width: 350px) {
-  .cabecera-enlaces {
-    gap: 0.5rem;
+  .cabecera-nombre {
+    padding-inline: 0.8rem;
   }
 
-  .cabecera-fila .btn {
-    padding-inline: 0.35rem;
+  .cabecera-menu a {
+    padding-inline: 0.45rem;
   }
 }
