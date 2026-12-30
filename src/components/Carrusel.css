@@ -1,0 +1,108 @@
+.carrusel {
+  --carta: clamp(13rem, 26vw, 25rem);
+  position: relative;
+  height: calc(var(--carta) * 0.625 * 1.6);
+  margin-bottom: 1.5rem;
+  perspective: calc(var(--carta) * 3);
+}
+
+.carrusel-pista {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: pan-y;
+  transform-style: preserve-3d;
+}
+
+.carrusel-pista:active {
+  cursor: grabbing;
+}
+
+.carta {
+  position: relative;
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: var(--carta);
+  aspect-ratio: 16 / 10;
+  border-radius: var(--redondeo-chico);
+  background: var(--papel2);
+  box-shadow: 0 0 0 1px var(--borde);
+  user-select: none;
+}
+
+.carta img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+}
+
+.carta svg {
+  width: 38%;
+}
+
+.carta-roja {
+  background: #c8202f;
+  --tinta: #171717;
+  --papel: #ffffff;
+  --rojo: #ff9a94;
+}
+
+.carta-negra {
+  background: #0a0a0a;
+  color: #ededed;
+  --rojo: #ff5d62;
+}
+
+.carta-cifra {
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  text-align: left;
+}
+
+.carta-cifra b {
+  font-size: calc(var(--carta) * 0.24);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.carta-cifra span {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.carta:focus-visible {
+  outline-offset: -6px;
+}
+
+.carrusel-boton {
+  position: absolute;
+  top: calc(50% - 24px);
+  left: 1.25rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--papel);
+  box-shadow: var(--sombra);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.carrusel-boton + .carrusel-boton {
+  right: 1.25rem;
+  left: auto;
+}
+
+.carrusel-boton:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}

@@ -1,25 +1,26 @@
 import { personalInfo } from '../data/portfolio';
-import NombreTinta from './NombreTinta';
+import Carrusel from './Carrusel';
+import IconoPixel from './IconoPixel';
 import './Portada.css';
 
 export default function Portada() {
-  const { name, lastName, tagline, situacion, github, cv } = personalInfo;
+  const { name, titular, presentacion, cv } = personalInfo;
 
   return (
-    <section className="portada ancho">
-      <NombreTinta nombre={name} apellido={lastName} />
+    <section id="inicio" className="portada">
       <div className="portada-texto">
-        <div>
-          <p className="portada-nombre">{name} {lastName}</p>
-          <p className="portada-frase">{tagline}</p>
-          <p className="portada-situacion">{situacion}</p>
-        </div>
+        <span className="portada-fondo" aria-hidden="true">{name.toUpperCase()}</span>
+        <IconoPixel nombre="caja" className="portada-pieza" />
+        <IconoPixel nombre="lapiz" className="portada-pieza" />
+        <IconoPixel nombre="piano" className="portada-pieza" />
+        <h1>{titular}</h1>
+        <p>{presentacion}</p>
         <div className="portada-acciones">
           <a className="btn btn-lleno" href="#proyectos">Ver proyectos</a>
           {cv && <a className="btn" href={cv} download>Descargar CV</a>}
-          {github && <a className="btn" href={github}>GitHub</a>}
         </div>
       </div>
+      <Carrusel />
     </section>
   );
 }

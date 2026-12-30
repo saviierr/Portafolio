@@ -1,42 +1,157 @@
 .portada {
-  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
 }
 
 .portada-texto {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 1.5rem 3rem;
-  margin-top: clamp(1rem, 3vw, 2rem);
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6.5rem 1.25rem 2rem;
+  text-align: center;
 }
 
-.portada-nombre {
-  margin-bottom: 0.25rem;
-  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
-  font-weight: 900;
+/* El nombre en contorno, detrás de todo. El relleno tapa los cruces de la fuente */
+.portada-fondo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  color: var(--papel);
+  font-family: 'Recursive Variable', sans-serif;
+  font-size: 29vw;
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px var(--borde);
+  transform: translate(-50%, -48%);
+  user-select: none;
 }
 
-.portada-frase {
-  max-width: 38ch;
-  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
-  font-weight: 500;
-  line-height: 1.35;
+.portada h1 {
+  max-width: 17ch;
+  font-size: clamp(2.75rem, 6.6vw, 5.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
-.portada-situacion {
-  max-width: 48ch;
-  margin-top: 0.75rem;
+.portada p {
+  max-width: 34rem;
+  margin-top: 1.4rem;
   color: var(--tinta2);
+  font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: balance;
 }
 
 .portada-acciones {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Piezas sueltas alrededor del titular: los mismos iconos de cada proyecto */
+.portada-pieza {
+  position: absolute;
+  width: clamp(40px, 5vw, 72px);
+}
+
+.portada-pieza:nth-of-type(1) {
+  top: 30%;
+  left: 7%;
+  rotate: -8deg;
+}
+
+.portada-pieza:nth-of-type(2) {
+  top: 22%;
+  right: 7%;
+  rotate: 6deg;
+}
+
+.portada-pieza:nth-of-type(3) {
+  right: 17%;
+  bottom: 12%;
+  rotate: -5deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portada h1,
+  .portada p,
+  .portada-acciones {
+    animation: portada-entra 0.9s var(--suave) both;
+  }
+
+  .portada p {
+    animation-delay: 0.1s;
+  }
+
+  .portada-acciones {
+    animation-delay: 0.18s;
+  }
+
+  /* Aparecen a saltos, como en un juego antiguo */
+  .portada-pieza {
+    animation: portada-salta 0.4s steps(4) 0.5s both;
+  }
+
+  .portada-pieza:nth-of-type(2) {
+    animation-delay: 0.65s;
+  }
+
+  .portada-pieza:nth-of-type(3) {
+    animation-delay: 0.8s;
+  }
+}
+
+@keyframes portada-entra {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes portada-salta {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
 }
 
 @media (max-width: 760px) {
+  /* Las piezas van en su propia franja, encima del titular */
   .portada-texto {
-    grid-template-columns: 1fr;
+    justify-content: flex-start;
+    padding-top: 9.5rem;
+  }
+
+  .portada-fondo {
+    top: 9rem;
+    transform: translate(-50%, 0);
+  }
+
+  .portada-pieza:nth-of-type(1) {
+    top: 5.75rem;
+    left: 12%;
+  }
+
+  .portada-pieza:nth-of-type(2) {
+    top: 5.5rem;
+    right: 12%;
+  }
+
+  .portada-pieza:nth-of-type(3) {
+    display: none;
   }
 }
