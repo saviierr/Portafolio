@@ -3,8 +3,8 @@
 export const personalInfo = {
   name: "Savier",
   lastName: "Torres Soto",
-  tagline: "Desarrollo aplicaciones web con Python y React, y les integro modelos de machine learning.",
-  situacion: "Estudio Ingeniería en TI en Loja, Ecuador. Busco prácticas o empleo.",
+  titular: "Aplicaciones web que aprenden de los datos.",
+  presentacion: "Soy Savier Torres Soto. Desarrollo con Python y React, estudio Ingeniería en TI y busco prácticas o empleo.",
   email: "savidev@gmail.com",
   github: "https://github.com/saviierr",
   cv: "/CV-SavierTorresSoto.pdf",
@@ -18,8 +18,16 @@ export const sobreMi = [
 ];
 
 export const prediventa = {
+  id: "prediventa",
   nombre: "PrediVenta",
+  icono: "caja",
   estado: "Proyecto académico, terminado y en línea",
+  resumen: "Estima cuánto venderá cada familia de productos en cada tienda y explica por qué.",
+  cifras: [
+    { valor: "45 %", texto: "menos error que usar el promedio histórico" },
+    { valor: "3 millones", texto: "de registros limpiados y organizados" },
+    { valor: "57", texto: "pruebas, que cubren el 98 % del código del servidor" },
+  ],
   ficha: [
     { titulo: "Problema", texto: "Una tienda que no sabe cuánto va a vender termina con producto de más o con perchas vacías." },
     { titulo: "Solución", texto: "Una aplicación que estima cuánto venderá cada familia de productos en cada tienda y explica qué factores influyen." },
@@ -50,8 +58,16 @@ export const prediventa = {
 };
 
 export const piano = {
+  id: "piano",
   nombre: "Piano virtual con IA",
+  icono: "piano",
   estado: "Proyecto académico, adaptado de código abierto",
+  resumen: "Un piano que se toca en el aire: las cámaras siguen tus dedos y un tutor te guía nota por nota.",
+  cifras: [
+    { valor: "37", texto: "teclas en el teclado virtual" },
+    { valor: "64 de 64", texto: "notas acertadas con una cámara, en una prueba con fotos y empuje simulado" },
+    { valor: "21", texto: "puntos seguidos en cada mano" },
+  ],
   ficha: [
     { titulo: "Problema", texto: "Para practicar piano hace falta tener uno cerca." },
     { titulo: "Solución", texto: "Un piano de 37 teclas que se toca en el aire. Dos cámaras calculan a qué distancia está cada dedo y suena la tecla que cruzas." },
@@ -81,8 +97,16 @@ export const piano = {
 };
 
 export const portafolio = {
+  id: "portafolio",
   nombre: "Este portafolio",
+  icono: "lapiz",
   estado: "Proyecto personal, en línea",
+  resumen: "La página que estás viendo, dibujada en código y sin librerías de animación.",
+  cifras: [
+    { valor: "1", texto: "dependencia: React" },
+    { valor: "7,17", texto: "de contraste mínimo en el texto; antes era 2,97" },
+    { valor: "100 %", texto: "utilizable solo con el teclado" },
+  ],
   ficha: [
     { titulo: "Problema", texto: "La versión anterior mostraba un ojo gigante y no decía qué sé programar." },
     { titulo: "Solución", texto: "Tres proyectos con algo que ver o probar, y un botón que enseña cómo está hecho cada uno." },
@@ -92,14 +116,14 @@ export const portafolio = {
   ],
   plano: [
     { pieza: "React", funcion: "arma la página por componentes." },
-    { pieza: "CSS con variables", funcion: "cambia entre día, noche y boceto." },
-    { pieza: "Canvas", funcion: "dibuja la tinta del nombre." },
+    { pieza: "CSS con variables", funcion: "cambia entre el modo día y el modo noche." },
+    { pieza: "Canvas", funcion: "dibuja la firma y la caligrafía." },
     { pieza: "Web Audio", funcion: "genera las notas del piano." },
   ],
   stack: [
     { nombre: "React", uso: "arma la página por componentes, con los textos en un solo archivo." },
-    { nombre: "CSS con variables", uso: "cambia entre día, noche y boceto." },
-    { nombre: "Canvas", uso: "dibuja la tinta del nombre según la luz." },
+    { nombre: "CSS con variables", uso: "cambia entre el modo día y el modo noche." },
+    { nombre: "Canvas", uso: "dibuja la firma y el nombre en caligrafía." },
     { nombre: "Web Audio", uso: "genera las notas del piano sin archivos de sonido." },
   ],
   enlaces: [
@@ -116,7 +140,7 @@ export const habilidades = [
       { nombre: "React", uso: "La interfaz de PrediVenta y este portafolio." },
       { nombre: "PySpark, scikit-learn y LightGBM", uso: "Los datos y el modelo de PrediVenta." },
       { nombre: "OpenCV y MediaPipe", uso: "La detección de manos del piano virtual." },
-      { nombre: "TypeScript, NestJS, Prisma y PostgreSQL", uso: "Un sistema de trazabilidad de cacao, todavía sin publicar." },
+      { nombre: "TypeScript, NestJS, Prisma y PostgreSQL", uso: "Un sistema de trazabilidad de cacao con blockchain, ya terminado." },
       { nombre: "Docker", uso: "PrediVenta, publicada en Render." },
     ],
   },
