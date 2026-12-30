@@ -1,0 +1,192 @@
+/* 370vh: el guion de Origen.jsx dura 2,7 pantallas y la última es la de Contacto */
+.origen {
+  --metal: #f4f4f5;
+  --metal2: #dcdce0;
+  --dentro: #0a0a0a; /* el fondo de Contacto: la pantalla se convierte en él */
+  --rojo-dentro: #ff5d62;
+  position: relative;
+  height: 370vh;
+}
+
+.origen-fijo {
+  position: sticky;
+  top: 0;
+  height: 100vh; /* fijo: no salta cuando el navegador esconde su barra */
+  overflow: hidden;
+}
+
+/* El título solo se oye: a la vista, son las palabras que salen de la pantalla */
+.origen .titulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.origen-camara {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 2.4svh, 1.5rem);
+  padding: clamp(4.5rem, 11svh, 6rem) 1.25rem calc(100vh - 100svh + clamp(1rem, 5svh, 3rem));
+}
+
+.origen-trazos {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.origen-palabras {
+  display: grid;
+  justify-items: center;
+}
+
+.origen-palabras span {
+  grid-area: 1 / 1;
+  font-size: clamp(2.5rem, min(13vw, 11.5svh), 6.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  opacity: 0;
+}
+
+/* Alto flexible: ocupa lo que queda entre la palabra y la laptop */
+.origen-hoja {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 24rem;
+  aspect-ratio: 4 / 3;
+  margin-top: auto;
+}
+
+.origen-hoja svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Datos que viajan por los cables cuando el sistema ya está conectado */
+.origen-dato {
+  fill: var(--rojo);
+  opacity: 0;
+}
+
+/* La laptop: solo rellenos. Su contorno es el hilo */
+.laptop {
+  position: relative;
+  flex: none;
+  width: min(80vw, 54svh, 480px);
+  margin-bottom: auto;
+  aspect-ratio: 560 / 340;
+}
+
+.laptop > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.laptop-tapa { fill: var(--metal); }
+.laptop-base { fill: var(--metal2); }
+.laptop-muesca { fill: var(--metal); }
+
+.laptop-pantalla {
+  position: absolute;
+  top: calc(100% * 24 / 340);
+  left: calc(100% * 74 / 560);
+  display: grid;
+  place-items: center;
+  width: calc(100% * 412 / 560);
+  height: calc(100% * 240 / 340);
+  border-radius: 5px;
+  background: var(--dentro);
+}
+
+.laptop-cursor {
+  width: 9px;
+  height: 18px;
+  background: var(--rojo-dentro);
+}
+
+/* Donde el hilo entra en Contacto (ver lineaDeEntrada en recorridos.js) */
+.origen-entrada {
+  position: absolute;
+  top: 0;
+  width: 1.8px;
+  height: 100%;
+  margin-left: -0.9px;
+  background: var(--rojo-dentro);
+  transform: scale(1, 0);
+  transform-origin: top;
+}
+
+/* Contacto llega justo cuando la pantalla ya lo ocupa todo, y tapa la escena entera */
+.origen + .contacto {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  margin-top: -100vh;
+  scroll-margin-top: -6rem; /* desde el menú, sin el espacio de la cabecera */
+}
+
+/* En celular el hilo baja por el borde derecho: la figura le deja su espacio */
+@media (max-width: 760px) {
+  .origen-hoja {
+    max-width: calc(100% - 2.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-conectado] .origen-dato {
+    animation: origen-dato 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  [data-conectado] .origen-dato + .origen-dato {
+    animation-delay: 0.75s;
+  }
+}
+
+@keyframes origen-dato {
+  0% { offset-distance: 0%; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* Sin movimiento: el sistema ya formado, con el título a la vista, y Contacto debajo */
+@media (prefers-reduced-motion: reduce) {
+  .origen {
+    height: auto;
+  }
+
+  .origen-fijo {
+    position: relative;
+    height: min(100vh, 50rem);
+  }
+
+  .origen .titulo {
+    top: 6rem;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    padding-inline: 1.25rem;
+    clip-path: none;
+    text-align: center;
+  }
+
+  .origen-palabras {
+    visibility: hidden;
+  }
+
+  .origen + .contacto {
+    margin-top: 0;
+  }
+}
