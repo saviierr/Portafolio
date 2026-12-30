@@ -1,0 +1,40 @@
+/* Detrás del contenido y delante del fondo de cada sección */
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+.hilo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hilo-rojo {
+  fill: var(--rojo);
+}
+
+.hilo-tinta {
+  fill: var(--tinta);
+}
+
+.hilo-cuentas,
+.hilo-estrella {
+  opacity: 0;
+  transform: scale(0.2);
+  transition: opacity 0.2s, transform 0.5s var(--suave);
+}
+
+.hilo-estrella {
+  fill: var(--tinta);
+}
+
+.hilo-cuentas[data-visto],
+.hilo-estrella[data-visto] {
+  opacity: 1;
+  transform: none;
+}
