@@ -1,6 +1,6 @@
 # Mi portafolio
 
-Soy Savier Torres Soto y estudio Ingeniería en TI en Loja, Ecuador. Hice esta página para mostrar tres de mis proyectos de forma que se puedan ver, probar y entender por dentro. El botón **Boceto** muestra cómo está hecho cada uno.
+Soy Savier Torres Soto y estudio Ingeniería en TI en Loja, Ecuador. Hice esta página para mostrar tres de mis proyectos de forma que se puedan ver, probar y entender por dentro. El botón **Ver cómo está hecho** enseña las piezas de cada uno.
 
 **[Ver el portafolio en línea](https://savier-torres.onrender.com/)**
 
@@ -41,7 +41,7 @@ Abre `http://localhost:5173`.
 
 ## Con qué lo hice
 
-Usé React, Vite y CSS propio con variables. Dibujo el nombre de la portada con Canvas y genero las notas del piano con Web Audio. La letra es [Recursive](https://www.recursive.design), con licencia OFL; la recorté a los caracteres del español para que cargue más rápido.
+Usé React, Vite y CSS propio con variables. Dibujo la caligrafía de mi nombre con Canvas; de ella sale un hilo en SVG que recorre la página y traza una laptop; al bajar, su pantalla se convierte en Contacto. Todo es código propio. También genero las notas del piano con Web Audio. La interfaz usa [Geist](https://github.com/vercel/geist-font) y las letras gigantes, [Recursive](https://www.recursive.design); las dos tienen licencia OFL.
 
 ## Cómo trabajé
 

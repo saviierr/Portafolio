@@ -1,0 +1,142 @@
+/*
+ * Modo noche. Todo lo que cambia de noche está aquí; el modo día no depende de este archivo.
+ * La profundidad va por niveles: cuanto más cerca está algo, más claro es.
+ *   fondo (--papel) < panel (--papel2) < control (--alto) < control señalado (--alto2)
+ * El rojo es el mismo de día, un poco más claro para que se lea sobre oscuro.
+ */
+:root.noche {
+  --papel: #0f0f11;
+  --papel2: #19191c;
+  --alto: #27272b;
+  --alto2: #35353b;
+  --tinta: #f1f1f3;
+  --tinta2: #b9b9c1;
+  --borde: #303036;
+  --enlace: #ff8a8c;
+  --rojo: #e5404b;
+  --rojo-claro: #ffb0ab;
+  --lapiz: #7cc3ea;
+  --vidrio: rgb(30 30 34 / 0.86);
+  --sombra: inset 0 0 0 1px rgb(255 255 255 / 0.09), 0 16px 36px -14px rgb(0 0 0 / 0.75);
+  /* Los iconos son objetos: el papel sigue siendo claro, no se invierte */
+  --icono-linea: #55555f;
+  --icono-papel: #f1f1f3;
+  color-scheme: dark;
+}
+
+/* Cierre de la página: un nivel más alto que el fondo, para que se vea subir como panel */
+:root.noche .invertido {
+  --papel: #1b1b1f;
+  --papel2: #27272b;
+  --alto: #323238;
+  --alto2: #3f3f46;
+  --tinta2: #c4c4cc;
+  --borde: #3b3b42;
+}
+
+/* Botones y controles */
+.noche .btn:not(.btn-lleno, [aria-pressed='true'], [aria-expanded='true']),
+.noche .proyecto-panel .btn:not(.btn-lleno, [aria-pressed='true'], [aria-expanded='true']) {
+  background: var(--alto);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+
+.noche .btn:not(.btn-lleno, [aria-pressed='true'], [aria-expanded='true']):hover,
+.noche .proyecto-panel .btn:not(.btn-lleno, [aria-pressed='true'], [aria-expanded='true']):hover {
+  background: var(--alto2);
+}
+
+.noche .cabecera-menu a:hover,
+.noche .cabecera-menu button:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.noche .cabecera-menu a:active,
+.noche .cabecera-menu button:active {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.noche .carrusel-boton {
+  background: var(--alto);
+}
+
+.noche .carrusel-boton:hover {
+  background: var(--tinta);
+}
+
+/* Portada */
+.noche .portada-fondo {
+  -webkit-text-stroke-color: #2a2a2f;
+}
+
+.noche .carta {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.noche .carta-negra,
+.noche .carta-cifra {
+  background: var(--papel2);
+}
+
+.noche .carta-roja {
+  background: #b51d2b;
+  --icono-linea: #171717;
+  --icono-papel: #ffffff;
+}
+
+/* Las capturas claras bajan un poco para no deslumbrar */
+.noche .carta img,
+.noche .marco > img {
+  filter: brightness(0.9);
+}
+
+/* El piano conserva sus teclas blancas y negras */
+.noche .piano {
+  --papel: #ececef;
+  --papel2: #ffffff;
+  --tinta: #17171a;
+  --tinta2: #3a3a41;
+  --enlace: #a01022;
+  --rojo: #d92f3b;
+}
+
+.noche .piano {
+  border-color: #55555f;
+}
+
+.noche .tecla:not(.tecla-negra, .tecla-marcada, :hover) {
+  background: rgb(236 236 239 / 0.92);
+}
+
+.noche .camara {
+  background: #121215;
+}
+
+.noche .mano {
+  --papel: #2f2f35;
+}
+
+/* Contacto */
+.noche .contacto-canales a:hover {
+  border-color: #6d6d78;
+  background: var(--alto);
+}
+
+.noche .contacto-canales .contacto-principal a:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+}
+
+.noche .contacto-principal svg {
+  --icono-linea: #17171a;
+  --icono-papel: #ffffff;
+  --rojo: #c8202f;
+}
+
+/* La laptop: metal oscuro; el contorno lo da el hilo rojo. La pantalla es el fondo de Contacto */
+.noche .origen {
+  --metal: #3a3a41;
+  --metal2: #4a4a53;
+  --dentro: #1b1b1f;
+  --rojo-dentro: #e5404b;
+}
