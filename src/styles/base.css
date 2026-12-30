@@ -1,5 +1,19 @@
-/* Recursive recortada a los caracteres del español: 'CASL' cambia de recta a
-   casi manuscrita. Un carácter que no esté aquí sale con la letra del sistema */
+/* Geist: toda la interfaz. Geist Mono: datos y etiquetas cortas */
+@font-face {
+  font-family: 'Geist';
+  src: url('../assets/letra/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../assets/letra/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Recursive, recortada al español: solo para las letras gigantes que se dibujan */
 @font-face {
   font-family: 'Recursive Variable';
   src: url('../assets/letra/recursive-es.woff2') format('woff2');
@@ -69,52 +83,52 @@ input {
   color: var(--papel);
 }
 
-/* Tinta: la página terminada, de día */
+/* Blanco, negro y un solo rojo. El azul de lápiz es solo para líneas de boceto */
 :root {
   --papel: #ffffff;
-  --papel2: #eaf1f7;
-  --tinta: #12162b;
-  --tinta2: #4a5068;
-  --enlace: #1556a8;
-  --lapiz: #6bb9e4; /* solo líneas de boceto, nunca texto */
-  --trazo: 0; /* forma de la letra: 0 recta, 1 casi manuscrita */
+  --papel2: #f5f5f5;
+  --tinta: #171717;
+  --tinta2: #525252;
+  --borde: #e4e4e4;
+  --enlace: #a01022; /* rojo para texto, enlaces y foco */
+  --rojo: #c8202f; /* rojo para rellenos y dibujos, no para texto chico */
+  --rojo-claro: #ff9a94;
+  --lapiz: #6bb9e4;
+  --vidrio: rgb(255 255 255 / 0.86);
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 32px -12px rgb(0 0 0 / 0.18);
+  --redondeo: 28px; /* paneles; los botones son píldoras */
+  --redondeo-chico: 16px; /* lo que va dentro de un panel */
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
-  scroll-padding-top: 4.125rem; /* alto de la cabecera */
+  scroll-padding-top: 6rem; /* alto de la cabecera flotante */
 }
 
-:root.noche {
-  --papel: #12162b;
-  --papel2: #1c2340;
-  --tinta: #f4f7fb;
-  --tinta2: #b4bdd2;
-  --enlace: #8fd0f3;
+/* Contacto y el pie, en modo día, van en oscuro para cerrar la página */
+:root:not(.noche) .invertido {
+  --papel: #0a0a0a;
+  --papel2: #161616;
+  --tinta: #ededed;
+  --tinta2: #b0b0b0;
+  --borde: #2b2b2b;
+  --enlace: #ff8083;
+  --rojo: #ff5d62;
+  --rojo-claro: #ffc2bd;
+  --vidrio: rgb(18 18 18 / 0.9);
+  --sombra: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 12px 32px -12px rgb(0 0 0 / 0.8);
   color-scheme: dark;
 }
 
-:root.boceto {
-  --trazo: 1;
+.invertido {
+  background: var(--papel);
+  color: var(--tinta);
 }
 
 body {
   background-color: var(--papel);
   color: var(--tinta);
-  font-family: 'Recursive Variable', system-ui, sans-serif;
-  font-variation-settings: 'CASL' var(--trazo);
+  font-family: 'Geist', system-ui, sans-serif;
+  letter-spacing: -0.011em;
   transition: background-color 0.25s, color 0.25s;
-}
-
-button,
-input {
-  font-variation-settings: inherit;
-}
-
-/* Cuadrícula de papel milimetrado */
-.boceto body {
-  --linea: color-mix(in srgb, var(--lapiz) 22%, transparent);
-  background-image:
-    linear-gradient(var(--linea) 1px, transparent 1px),
-    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 
 :focus-visible {
@@ -123,7 +137,7 @@ input {
 }
 
 .ancho {
-  width: min(100% - 2rem, 70rem);
+  width: min(100% - 2.5rem, 77rem);
   margin-inline: auto;
 }
 
@@ -137,34 +151,81 @@ input {
   white-space: nowrap;
 }
 
+.titulo {
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.mono {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0.5rem 1rem;
-  border: 2px solid var(--tinta);
-  background: transparent;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  background: var(--papel2);
   color: var(--tinta);
-  font-size: 1rem;
-  font-weight: 700;
-  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s var(--suave);
 }
 
 .btn:hover {
-  background: var(--papel2);
+  background: var(--borde);
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn-lleno,
-.btn[aria-pressed='true'] {
+.btn[aria-pressed='true'],
+.btn[aria-expanded='true'] {
   background: var(--tinta);
   color: var(--papel);
 }
 
 .btn-lleno:hover,
-.btn[aria-pressed='true']:hover {
+.btn[aria-pressed='true']:hover,
+.btn[aria-expanded='true']:hover {
   background: var(--enlace);
+}
+
+/* Entrada al bajar. Sin la API del navegador, el contenido simplemente está ahí */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .aparece {
+      animation: aparece linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 12rem);
+    }
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root .invertido {
+    --vidrio: var(--papel);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
